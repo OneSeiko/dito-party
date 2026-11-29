@@ -1,67 +1,8 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DITO! — На одной волне</title><style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#fff4e8;color:#302348;min-height:100vh;background-image:radial-gradient(#e8cce0 1px,transparent 1px);background-size:24px 24px}main{max-width:1100px;margin:auto;padding:24px}header{display:flex;align-items:center;justify-content:space-between;gap:10px}.logo{font-size:42px;font-weight:1000;letter-spacing:-4px;color:#6535a5;transform:rotate(-5deg)}button,input,select{font:inherit}button{border:0;border-radius:16px;padding:15px 24px;background:#6639a9;color:white;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #49287b;transition:.15s}button:hover{transform:translateY(-2px)}button:disabled{opacity:.4;cursor:default;transform:none}button.alt{background:#f0e3fc;color:#57318d;box-shadow:0 4px 0 #d6bce9}button.small{padding:9px 14px;font-size:13px}h1{font-size:clamp(36px,7vw,85px);line-height:1.02;letter-spacing:-.055em;margin:18px 0}h2{font-size:clamp(25px,4vw,43px);line-height:1.15;margin:12px 0}p{line-height:1.5}.hero{text-align:center;padding:35px 10px}.tag{display:inline-block;border-radius:100px;background:#e9d5fc;padding:8px 16px;font-size:13px;letter-spacing:2px;font-weight:900}.panel{background:#fffdf9;border:2px solid #35234c;border-radius:25px;padding:24px;box-shadow:5px 6px 0 #35234c;margin:20px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}.player{padding:16px;border-radius:18px;border:2px solid #35234c;text-align:center}.player b{display:block;font-size:32px}.player input,input[type=number]{width:100%;border:2px solid #35234c;border-radius:12px;padding:10px;background:#ffffffb8;color:#302348;text-align:center;font-weight:700}.choices{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:30px 0}.topic{background:#ffdb80;border:2px solid #35234c;border-radius:28px;padding:40px 24px;color:#302348;box-shadow:7px 8px 0 #35234c;font-size:clamp(25px,4vw,48px);min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.15}.topic:nth-child(2){background:#f5b9d4}.topic small{font-size:12px;letter-spacing:3px;margin-bottom:20px}.bigcard{background:#ffdb80;border:3px solid #35234c;border-radius:32px;box-shadow:8px 9px 0 #35234c;padding:45px 25px;text-align:center;margin:22px 0;min-height:250px;display:grid;align-content:center}.bigcard h1{font-size:clamp(36px,6vw,76px)}.row{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap}.muted{color:#746481;font-size:14px}.timer{font-size:62px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-3px}.progress{height:9px;background:#e8d8e9;border-radius:20px;overflow:hidden;margin:15px 0}.progress div{height:100%;background:#7950ba}.board{display:grid;grid-template-columns:repeat(3,64px) 34px;gap:5px;justify-content:center;align-items:center;margin:15px auto}.cell{height:55px;border:2px solid #49355d;background:white;border-radius:8px;display:grid;place-items:center;font-size:13px}.bonus{font-weight:900;color:#7950ba;text-align:center}.scoreentry{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}.scoreentry label{display:block;font-size:13px;margin:8px 0}.scoreentry input{max-width:110px}.medal{font-size:75px}.history{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.history span{background:#f0e3fc;padding:9px 13px;border-radius:12px}.hidden{display:none}dialog{border:2px solid #35234c;border-radius:24px;max-width:650px;width:90%;padding:26px;color:#302348}dialog::backdrop{background:#30234899}footer{text-align:center;color:#746481;font-size:12px;margin-top:35px}select{padding:10px;border-radius:12px;border:2px solid #35234c;background:white;color:#302348}@media(max-width:650px){main{padding:14px}.grid,.scoreentry{grid-template-columns:repeat(2,1fr)}.choices{grid-template-columns:1fr}.topic{min-height:150px;padding:20px}.hero{padding:15px 0}header .logo{font-size:32px}.panel{padding:15px}.bigcard{padding:24px 12px}}
-</style><style>
-#roomDialog{max-width:560px;background:#fffdf9}
-.room-tools{display:grid;gap:12px;margin:18px 0}
-.room-tools input{width:100%;padding:12px;border:2px solid #35234c;border-radius:12px}
-.room-status{background:#f0e3fc;border-radius:12px;padding:12px;font-size:14px;line-height:1.45}
-.room-share{overflow-wrap:anywhere;font-size:14px}
-.room-code{font-size:30px;letter-spacing:.12em;font-weight:900;color:#6535a5}
-</style><style>
-body:has(.compare-shell){background:#fff4e8;background-image:radial-gradient(#e8cce0 1px,transparent 1px);background-size:24px 24px;color:#5c577d}
-main:has(.compare-shell){max-width:1000px;padding:18px}
-#app:has(.compare-shell)>.grid,#app:has(.compare-shell)>.progress,#app:has(.compare-shell)>.row{display:none}
-.compare-shell{background:#fff4e8;border-radius:22px;padding:20px;max-width:960px;margin:4px auto 20px;text-align:center}
-.compare-eyebrow{font-size:14px;letter-spacing:.04em;color:#7442bd;font-weight:700;margin:2px 0 14px}
-.compare-title{font-size:clamp(34px,5vw,50px);color:#5c577d;margin:0 0 14px;letter-spacing:0}
-.turn-card{background:#fff;border:1.5px solid #49355d;border-radius:17px;padding:15px 20px 12px;margin:0 auto 14px;max-width:880px}
-.turn-caption{font-size:15px;color:#948ea9;font-weight:700}
-.current-player{display:flex;justify-content:center;align-items:center;gap:14px;margin:3px auto 2px;font-size:clamp(30px,5vw,44px);color:#6535a5}
-.current-player span{font-size:.85em}.current-player strong{line-height:1.1}
-.turn-card p{margin:6px 0 0;color:#625c7d;font-size:16px}
-.score-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
-.score-tile{min-height:90px;border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
-.score-tile b{font-size:34px;line-height:1;color:#5c577d}.score-tile span{font-size:15px;color:#625c7d}
-.score-tile.rare{background:#ffdc83}.score-tile.common{background:#bce8d4}.score-tile.solo{background:#eee4ed}
-.turn-actions{display:grid;gap:10px}
-.turn-actions button{width:100%;border-radius:40px;padding:12px 18px;box-shadow:none;font-size:15px}
-.next-turn{background:#5c577d;color:white}.previous-turn{background:transparent!important;border:1px solid #e7ded6!important;color:#948ea9!important}
-.score-done{background:transparent!important;color:#7442bd!important;box-shadow:none!important;padding:7px!important;font-size:14px!important}
-@media(max-width:650px){main:has(.compare-shell){padding:10px}.compare-shell{padding:17px 13px}.score-cards{gap:7px}.score-tile{min-height:82px}.score-tile b{font-size:28px}.score-tile span{font-size:13px}.turn-card{padding:14px 10px}.compare-title{font-size:34px}}
-</style>
-<style>
-.setup-grid,.answer-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
-.setup-grid label,.answer-inputs label{display:grid;gap:7px;font-weight:800}
-.setup-grid input,.answer-inputs input{width:100%;min-width:0;border:2px solid #49355d;border-radius:13px;padding:13px;background:#fff;color:#302348}
-.statusbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#5c577d;color:white;border-radius:40px;padding:11px 18px;font-weight:800;margin:10px 0}
-.compact-hero{padding:12px 0}
-.mini-board,.word-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.mini-word{min-height:54px;border:2px dashed #c9b5d9;background:#fff;border-radius:12px;padding:9px;display:grid;place-items:center;text-align:center;color:#9588a5;font-size:13px}
-.mini-word.filled{border-style:solid;color:#302348;font-weight:800}
-.roster-grid{margin:20px auto;max-width:700px}
-.roster-grid .player b{font-size:28px}
-.progress-list{display:grid;gap:8px;margin-top:14px}
-.progress-person{display:flex;justify-content:space-between;gap:12px;border-radius:14px;padding:11px 14px;background:#f3eaf8}
-.progress-person.is-ready{background:#bce8d4}
-.word-cell{position:relative;background:#fff;border:2px solid #49355d;border-radius:18px;padding:12px;min-width:0;box-shadow:0 3px 0 #d7c6df}
-.cell-index{position:absolute;top:8px;left:9px;color:#8a7d99;font-size:12px;font-weight:900}
-.own-word{display:block;min-height:36px;margin:8px 0;font-size:clamp(15px,2vw,20px);overflow-wrap:anywhere}
-.match-hint{margin:8px 0;color:#7442bd;font-size:12px;line-height:1.35}
-.answer-peek{font-size:12px;text-align:left;margin:8px 0}
-.answer-peek summary{cursor:pointer;font-weight:800;color:#655477}
-.peer-answers{padding:4px 0;overflow-wrap:anywhere}
-.match-options{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
-.match-options button{padding:8px 4px;font-size:12px;border-radius:10px;box-shadow:none}
-.match-options .selected-match{outline:3px solid #35234c;outline-offset:1px}
-.current-mark{display:block;text-align:center;font-size:12px;color:#746481;margin-top:8px}
-.score-live{display:grid;gap:7px;margin:16px 0;padding:14px;background:#f1e8f7;border-radius:16px}
-.score-live strong{font-size:22px;color:#6535a5}
-.room-code{font-size:25px;letter-spacing:.12em;color:#6535a5}
-.final-player{display:flex;justify-content:space-between;align-items:center;margin:10px 0}
-.final-player b{font-size:26px}
-@media(max-width:650px){.word-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.word-cell{padding:9px}.match-options{grid-template-columns:1fr}.statusbar{border-radius:15px}.answer-inputs{grid-template-columns:1fr}}
-</style>
-<main><header><div class="logo">DITO! ✳</div><div class="row"><button class="alt small" onclick="rules.showModal()">Правила</button><button class="alt small" onclick="full()">⛶ Экран</button><button class="alt small" onclick="reset()">↻</button></div></header><div id="app"></div><footer>НА ОДНОЙ ВОЛНЕ · У каждого своя таблица · Ведущий не нужен</footer></main><dialog id="rules"><h2>Правила DITO!</h2><p>У каждого игрока отдельное устройство и собственная таблица слов. В комнате нет ведущего: она автоматически ждёт всех игроков, показывает общие темы и считает результаты.</p><p>На каждую тему запиши три разных слова. После трёх тем раунда сравни слова со всеми ответами. Отметь для каждого: совпало только у тебя — 0; слово есть ровно у двух игроков — по 3 очка каждому; у троих или более — по 1 очку каждому. Синонимы можно согласовать всей компанией.</p><p>За полностью совпавшую строку или колонку добавляются очки с поля. Баллы пересчитываются автоматически. Когда все игроки отметят таблицы, следующий раунд начнётся сам.</p><button class="alt" onclick="closeRules()">Закрыть</button></dialog><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>const bank={classic:['Что можно найти в женской сумочке?','Причины опоздать','Что ассоциируется с Италией?','Самые уютные вещи','Что берут на море?','Что всегда есть в холодильнике?','Звуки, которые раздражают','Что можно забыть в отеле?','Что ассоциируется с детством?','Что делают перед сном?','Что можно увидеть в поезде?','Что вызывает ностальгию?','Что есть у бабушки дома?','Что бывает круглым?','Что может разбудить ночью?','Что можно встретить в лесу?','Какие вещи жалко выбрасывать?','Что ассоциируется с Японией?','Что бывает розовым?','Что вызывает мурашки?','Что фотографируют в путешествиях?','Что бывает дорогим?','Что пахнет летом?','Что можно найти под кроватью?','Что напоминает о школе?','Что бывает мягким?','Что можно потерять кроме вещей?','Что берут в спортзал?','Что бывает в форме сердца?','Что покупают в аэропорту?','Что хочется съесть в полночь?','Что можно делать под дождём?','Что делают в очереди?','Что можно увидеть в парке?','Что люди коллекционируют?','Что можно купить за один евро?','Что бывает липким?','Что можно делать без интернета?','Что бывает полосатым?','Что можно найти на чердаке?','Что люди берут в поход?','Что имеет крылья?','Что бывает прозрачным?','Что можно подарить учителю?','Что бывает холодным?','Что можно найти в музее?','Что можно услышать на вокзале?','Что люди делают утром?'],fun:['Что не стоит говорить на первом свидании?','Что могло бы быть ужасным названием ресторана?','Что кошка делает, когда никто не видит?','Самые бесполезные подарки','Что люди обещают начать с понедельника?','Что нельзя брать на необитаемый остров?','Что люди скрывают от родителей?','Что люди ищут в интернете ночью?','Что люди делают в лифте?','Что не хочется делать в воскресенье?','Что можно сказать и на кухне, и в спортзале?','Что было бы странно увидеть в холодильнике?','Что нельзя делать на свадьбе?','Что мог бы забыть супергерой?','Что делают люди, когда думают, что их никто не видит?','Что было бы странно назвать своим питомцем?','Что можно случайно отправить не тому человеку?','Что точно не стоит говорить начальнику?','Что могло бы испугать привидение?','Что можно использовать вместо подушки?','Что странно брать на свидание?','Что могло бы стать олимпийским видом спорта?','Что было бы ужасным будильником?','Что нельзя делать в библиотеке?','Что можно найти в кармане волшебника?','Что могло бы быть причиной отмены вечеринки?','Что смешно выглядит в замедленной съёмке?','Что было бы странно услышать от таксиста?','Что можно делать с закрытыми глазами?','Что могло бы продаваться в магазине для великанов?'],friends:['Что делает человека привлекательным?','Что портит настроение утром?','Что может испортить свидание?','Самые романтичные места','Что помогает расслабиться?','Что делает вечеринку удачной?','Что люди делают, когда нервничают?','Что вызывает чувство свободы?','Что может поднять настроение?','Что заставляет смеяться?','Что хочется делать в отпуске?','Что люди обсуждают на кухне?','Что хочется получить в подарок?','Что помогает помириться?','Что друзья делают вместе?','Что заставляет смущаться?','Что делает дом уютным?','Что можно делать на идеальном свидании?','Что хочется попробовать хотя бы раз?','Что вызывает ревность?','Что может стать семейной традицией?','Что люди часто откладывают?','Что хочется услышать после тяжёлого дня?','Что делает путешествие незабываемым?','Что вызывает гордость?','Что люди ценят в друзьях?','Что хочется делать в дождливый вечер?','Что помогает чувствовать себя увереннее?','Что можно обсуждать часами?','Что делает человека хорошим соседом?']};
+
+.hidden{display:none!important}.top-actions{display:flex;gap:8px;align-items:center}.top-actions button{padding:10px 16px}.logo{cursor:pointer}.settings-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:18px 0}.settings-row label,label{font-weight:700}.settings-row select,label input{display:block;width:100%;margin-top:6px;padding:10px;border:2px solid #35234c;border-radius:12px;background:#fffdf9}.emoji-picker{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 20px}.emoji-choice{padding:8px 11px!important;font-size:22px!important;background:#f0e3fc!important;color:#302348!important;box-shadow:0 3px 0 #d6bce9!important}.emoji-choice.selected{background:#caa8f4!important;outline:3px solid #6535a5}.statusbar{display:flex;justify-content:space-between;border-radius:100px;padding:14px 18px;background:#5b557b;color:white;font-weight:800;margin:20px 0}.turn-banner{background:#f1e2fb;border:2px solid #65409a;border-radius:20px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;margin:16px 0;color:#5a3c83}.turn-banner span{font-size:12px;letter-spacing:2px;font-weight:900}.turn-banner b{font-size:20px}.personal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0}.grid-entry{border:1.5px solid #8b78a1;border-radius:12px;padding:8px;background:#fff}.grid-entry small{display:block;color:#756589;font-size:11px;font-weight:800}.grid-entry input{width:100%;border:0;border-radius:6px;padding:8px 3px;background:transparent;color:#302348;font-weight:700}.grid-entry input:focus{outline:2px solid #bca0db}.grid-entry.used{background:#f4f0f7}.line-bonus-labels{display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:#60368f}.bonus-layout{display:flex;gap:20px;align-items:center;justify-content:center;flex-wrap:wrap}.bonus-board{display:grid;grid-template-rows:repeat(3,35px) 22px;gap:4px;width:min(300px,100%)}.bonus-row{display:grid;grid-template-columns:repeat(3,1fr) 35px;gap:4px}.bonus-row span{border:1px dashed #bc9ccf;border-radius:7px;text-align:center;padding:7px}.bonus-row b,.bonus-cols b{color:#6535a5;text-align:center}.bonus-cols{display:grid;grid-template-columns:repeat(3,1fr) 35px;text-align:center}.ready-list{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px 0}.ready-player{background:#f3eafb;border-radius:999px;padding:8px 12px;font-size:14px}.ready-player b{margin-left:6px;color:#57318d}.word-pick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:15px 0}.word-pick{background:#fff;border:2px solid #543a6b;color:#302348;box-shadow:none;padding:14px 8px;min-height:64px}.word-pick.selected{background:#ffdc83}.spoken-log{background:#f6eff8;border-radius:14px;padding:12px}.score-live{margin-top:16px}.score-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;margin:8px 0;border-radius:14px;background:#f1e7f2}.room-link{overflow-wrap:anywhere}.room-code{font-size:22px;letter-spacing:2px}@media(max-width:650px){main{padding:12px}.panel{padding:16px}.personal-grid{gap:5px}.grid-entry{padding:5px}.turn-banner b{font-size:17px}.word-pick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style><body><header><div class="logo">DITO! ✳</div><div class="top-actions"><button id="homeTop" class="alt small">⌂ На главную</button><button id="roomTop" class="alt small"></button><button id="rulesTop" class="alt small">Правила</button><button id="fullscreenTop" class="alt small">⛶ Экран</button></div></header><main><div id="app"></div><p class="muted" style="text-align:center">НА ОДНОЙ ВОЛНЕ · У каждого своя таблица · Игра без ведущего</p></main><dialog id="rules"></dialog><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>const bank={classic:['Что можно найти в женской сумочке?','Причины опоздать','Что ассоциируется с Италией?','Самые уютные вещи','Что берут на море?','Что всегда есть в холодильнике?','Звуки, которые раздражают','Что можно забыть в отеле?','Что ассоциируется с детством?','Что делают перед сном?','Что можно увидеть в поезде?','Что вызывает ностальгию?','Что есть у бабушки дома?','Что бывает круглым?','Что может разбудить ночью?','Что можно встретить в лесу?','Какие вещи жалко выбрасывать?','Что ассоциируется с Японией?','Что бывает розовым?','Что вызывает мурашки?','Что фотографируют в путешествиях?','Что бывает дорогим?','Что пахнет летом?','Что можно найти под кроватью?','Что напоминает о школе?','Что бывает мягким?','Что можно потерять кроме вещей?','Что берут в спортзал?','Что бывает в форме сердца?','Что покупают в аэропорту?','Что хочется съесть в полночь?','Что можно делать под дождём?','Что делают в очереди?','Что можно увидеть в парке?','Что люди коллекционируют?','Что можно купить за один евро?','Что бывает липким?','Что можно делать без интернета?','Что бывает полосатым?','Что можно найти на чердаке?','Что люди берут в поход?','Что имеет крылья?','Что бывает прозрачным?','Что можно подарить учителю?','Что бывает холодным?','Что можно найти в музее?','Что можно услышать на вокзале?','Что люди делают утром?'],fun:['Что не стоит говорить на первом свидании?','Что могло бы быть ужасным названием ресторана?','Что кошка делает, когда никто не видит?','Самые бесполезные подарки','Что люди обещают начать с понедельника?','Что нельзя брать на необитаемый остров?','Что люди скрывают от родителей?','Что люди ищут в интернете ночью?','Что люди делают в лифте?','Что не хочется делать в воскресенье?','Что можно сказать и на кухне, и в спортзале?','Что было бы странно увидеть в холодильнике?','Что нельзя делать на свадьбе?','Что мог бы забыть супергерой?','Что делают люди, когда думают, что их никто не видит?','Что было бы странно назвать своим питомцем?','Что можно случайно отправить не тому человеку?','Что точно не стоит говорить начальнику?','Что могло бы испугать привидение?','Что можно использовать вместо подушки?','Что странно брать на свидание?','Что могло бы стать олимпийским видом спорта?','Что было бы ужасным будильником?','Что нельзя делать в библиотеке?','Что можно найти в кармане волшебника?','Что могло бы быть причиной отмены вечеринки?','Что смешно выглядит в замедленной съёмке?','Что было бы странно услышать от таксиста?','Что можно делать с закрытыми глазами?','Что могло бы продаваться в магазине для великанов?'],friends:['Что делает человека привлекательным?','Что портит настроение утром?','Что может испортить свидание?','Самые романтичные места','Что помогает расслабиться?','Что делает вечеринку удачной?','Что люди делают, когда нервничают?','Что вызывает чувство свободы?','Что может поднять настроение?','Что заставляет смеяться?','Что хочется делать в отпуске?','Что люди обсуждают на кухне?','Что хочется получить в подарок?','Что помогает помириться?','Что друзья делают вместе?','Что заставляет смущаться?','Что делает дом уютным?','Что можно делать на идеальном свидании?','Что хочется попробовать хотя бы раз?','Что вызывает ревность?','Что может стать семейной традицией?','Что люди часто откладывают?','Что хочется услышать после тяжёлого дня?','Что делает путешествие незабываемым?','Что вызывает гордость?','Что люди ценят в друзьях?','Что хочется делать в дождливый вечер?','Что помогает чувствовать себя увереннее?','Что можно обсуждать часами?','Что делает человека хорошим соседом?']};
 const categoryNames={all:'Все темы',classic:'Классика',fun:'Абсурд и юмор',friends:'Для друзей',everyday:'Повседневность',home:'Дом и уют',food:'Еда',travel:'Путешествия',nature:'Природа',relationships:'Отношения',feelings:'Чувства',schoolwork:'Учёба и работа',silly:'Абсурд и юмор: ещё',imagination:'Фантазия',popculture:'Кино и культура',objects:'Предметы',parties:'Вечеринки'};
 Object.assign(bank,{
 everyday:['Что обычно лежит в карманах?','Что забывают купить в магазине?','Что делают перед сном?','Что помогает проснуться?','Что чаще всего теряют дома?','Что можно сделать за пять минут?','Что берут с собой в дорогу?','Что часто откладывают на потом?','Что может испортить утро?','Что всегда пригодится в поездке?','Что легко забыть выключить?','Что стоит держать про запас?','Что ищут в последний момент?','Что можно сделать одной рукой?','Что делают в ожидании?'],
@@ -78,263 +19,162 @@ popculture:['Какой жанр фильма подходит для дождя
 objects:['Что обычно бывает круглым?','Что может быть прозрачным?','Какой предмет бывает полосатым?','Что можно открыть ключом?','Что часто бывает мягким?','Что может громко звенеть?','Что удобно носить в кармане?','Что должно быть водонепроницаемым?','Что можно найти на чердаке?','Что обычно берут напрокат?','Что становится липким летом?','Что можно подарить соседу?','Что часто теряют на пляже?','Что можно использовать вместо подставки?','Что напоминает о детстве?'],
 parties:['Что делает вечеринку удачной?','Что поставить на праздничный стол?','Какой тост запомнится?','Что можно делать большой компанией?','Что все поют хором?','Что удобно принести в гости?','Что может испортить праздник?','Какой конкурс не будет неловким?','Что делают первым делом на празднике?','Что делает гостя идеальным?','Какую музыку включить для танцев?','Что хорошо подходит для пикника?','Как заканчивается отличная вечеринка?','Какой необычный торт заказать?','Какая игра объединит всех?']
 });
-const colors=['#fac4dc','#ffdc83','#bce8d4','#d9c7ff','#ffc5a5','#b9dff9','#e4edaa'],icons=['🌸','🍋','🐸','🍇','🍑','🦋','🥝'];
-
+const categoryNames={all:'Все темы',classic:'Классика',fun:'Абсурд и юмор',friends:'Для друзей',everyday:'Повседневность',home:'Дом и уют',food:'Еда',travel:'Путешествия',nature:'Природа',relationships:'Отношения',feelings:'Чувства',schoolwork:'Учёба и работа',silly:'Абсурд и юмор: ещё',imagination:'Фантазия',popculture:'Кино и культура',objects:'Предметы',parties:'Вечеринки'};
+Object.assign(bank,,{
+everyday:['Что обычно лежит в карманах?','Что забывают купить в магазине?','Что делают перед сном?','Что помогает проснуться?','Что чаще всего теряют дома?','Что можно сделать за пять минут?','Что берут с собой в дорогу?','Что часто откладывают на потом?','Что может испортить утро?','Что всегда пригодится в поездке?','Что легко забыть выключить?','Что стоит держать про запас?','Что ищут в последний момент?','Что можно сделать одной рукой?','Что делают в ожидании?'],
+home:['Что делает комнату уютной?','Что можно найти под диваном?','Что гости замечают первым?','Что пахнет домашним уютом?','Что обычно хранится в морозилке?','Что хочется обновить в квартире?','Что можно найти на балконе?','Какое домашнее правило все нарушают?','Что уютно делать в дождливый день?','Что пора выбросить, но жалко?','Что стоит у входной двери?','Что обычно лежит на прикроватной тумбочке?','Что можно увидеть из окна?','Какой предмет дома постоянно теряется?','Что делает кухню любимым местом?'],
+food:['Что вкуснее всего есть руками?','Что обычно кладут в бутерброд?','Какой запах вызывает аппетит?','Что едят на завтрак в выходной?','Какую еду берут в дорогу?','Что чаще всего заказывают в кафе?','Что обычно подают к чаю?','Что можно съесть стоя у холодильника?','Какой вкус напоминает детство?','Что хорошо сочетается с лимоном?','Что хочется зимой?','Что можно добавить почти в любой суп?','Какой десерт хочется разделить?','Что едят поздно вечером?','Какой напиток подходит к жаркому дню?'],
+travel:['Что всегда берут на море?','Что видят только в аэропорту?','Что чаще фотографируют туристы?','Что раздражает в поездке?','Что помогает не потеряться в городе?','Какой сувенир приятно привезти?','Что делают в поезде от скуки?','Что хочется попробовать в путешествии?','Что забывают в отеле?','Какое место хочется посетить снова?','Что нужно для похода?','Что можно найти на вокзале?','Что делает дорогу комфортной?','Что первым делом ищут в новом городе?','Что спасает в долгом перелёте?'],
+nature:['Что можно услышать в лесу?','Что пахнет весной?','Что бывает ярче после дождя?','Какое животное живёт ночью?','Что можно найти у реки?','Что ассоциируется с осенью?','Какой звук издаёт море?','Что приятно делать на природе?','Что светится в темноте?','Что можно собрать в лесу?','Какой природный цвет успокаивает?','Что делает грозу красивой?','Что можно увидеть в небе днём?','Какое дерево легко узнать?','Что бывает крошечным, но важным?'],
+relationships:['Что делает человека надёжным?','Что помогает помириться?','Что ценно в близком друге?','Какой комплимент запоминается?','Как понять, что тебя слушают?','Что приятно получить без повода?','Как поддержать человека без слов?','Что важнее всего в дружбе?','Что может неожиданно сблизить?','Какой жест кажется заботливым?','Что делает разговор комфортным?','Что хочется услышать в трудный день?','Что превращает знакомого в друга?','Какая совместная традиция была бы классной?','Как понять, что человек волнуется?'],
+feelings:['Что помогает успокоиться?','Что вызывает чувство гордости?','Что может растрогать?','Что заставляет нервничать?','Что помогает поверить в себя?','Что вызывает ностальгию?','Что быстро поднимает настроение?','Как выглядит уютный вечер?','Что удивляет до мурашек?','Что помогает пережить разочарование?','Что вызывает тихую радость?','Что помогает почувствовать облегчение?','Что напоминает о хорошем лете?','Как выглядит спокойствие?','Что делает день особенным?'],
+schoolwork:['Что откладывают до дедлайна?','Что помогает сосредоточиться?','Что можно услышать на экзамене?','Что всегда есть в пенале?','Какая профессия кажется необычной?','Что раздражает в совещаниях?','Что можно написать на стикере?','О чём спрашивают на собеседовании?','Что обычно делают на перемене?','Что помогает запомнить сложную тему?','Что бывает в рабочем чате?','Что можно потерять в аудитории?','Что делает преподавателя классным?','Что помогает работать из дома?','Что хочется изменить в расписании?'],
+silly:['Что было бы ужасным именем для кота?','Что не стоит говорить призраку?','Что можно случайно отправить не тому?','Что странно увидеть в супе?','Какой суперсилой неудобно пользоваться?','Что мог бы забыть супергерой?','Что было бы плохим названием ресторана?','Что нельзя доверять еноту?','Что могло бы напугать инопланетянина?','Что странно коллекционировать?','Что объявить олимпийским видом спорта?','Что смешно делать в замедленной съёмке?','Что можно сказать на кухне и в спортзале?','Что делает кот, когда никто не видит?','Что найти в кармане волшебника?'],
+imagination:['Какой предмет стоило бы оживить?','Какую планету хотелось бы посетить?','Какое животное стало бы лучшим мэром?','Что положить в машину времени?','Какой новый праздник придумать?','Какой вкус мороженого ещё не изобрели?','Как выглядел бы город будущего?','Какое волшебство нужно в быту?','Что скрывается за тайной дверью?','Какой необычный питомец был бы удобным?','Что построить из облаков?','Какую новую эмоцию придумать?','Какой магазин открыть в сказочном лесу?','Что должен уметь идеальный робот?','Какой предмет превратить в транспорт?'],
+popculture:['Какой жанр фильма подходит для дождя?','Что обязательно есть в детективе?','Что делает песню запоминающейся?','Какой фильм хочется пересматривать?','Что обычно происходит в финале сказки?','Что делает сериал затягивающим?','Какой саундтрек узнают с первых нот?','Какой предмет нужен герою приключений?','Что можно увидеть на концерте?','Какой сюжетный поворот удивит?','Что зрители кричат экрану?','Какую книгу хочется экранизировать?','Какой костюм сложно забыть?','Какой вымышленный мир уютный?','Какой персонаж смешнее всех?'],
+objects:['Что обычно бывает круглым?','Что может быть прозрачным?','Какой предмет бывает полосатым?','Что можно открыть ключом?','Что часто бывает мягким?','Что может громко звенеть?','Что удобно носить в кармане?','Что должно быть водонепроницаемым?','Что можно найти на чердаке?','Что обычно берут напрокат?','Что становится липким летом?','Что можно подарить соседу?','Что часто теряют на пляже?','Что можно использовать вместо подставки?','Что напоминает о детстве?'],
+parties:['Что делает вечеринку удачной?','Что поставить на праздничный стол?','Какой тост запомнится?','Что можно делать большой компанией?','Что все поют хором?','Что удобно принести в гости?','Что может испортить праздник?','Какой конкурс не будет неловким?','Что делают первым делом на празднике?','Что делает гостя идеальным?','Какую музыку включить для танцев?','Что хорошо подходит для пикника?','Как заканчивается отличная вечеринка?','Какой необычный торт заказать?','Какая игра объединит всех?']
+});
+const colors=['#fac4dc','#ffdc83','#bce8d4','#d9c7ff','#ffc5a5','#b9dff9','#e4edaa'];
+const icons=['🌸','🍋','🐸','🍇','🍑','🦋','🥝','🐙','⭐','🌻','🍓','🦊','🐼','🌙','🍉'];
+const emojiOptions=icons;
 const roomSupabase={url:'https://xnpjwtslnasgpdmzsnmu.supabase.co',key:'sb_publishable_f-h78dYIiRYMRWRgOQnPgw_rclt-V-U'};
-
-const app=document.getElementById('app');
-const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let roomClient=null,roomChannel=null,roomCode='',roomName='',playerId='',session=null,myData=null,playerStates={},roomStatusText='Подключаемся…',advanceTimer=null;
-let maxPlayers=4,maxRounds=3,category='all';
-function full(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{})}
-function makeId(){return (window.crypto&&crypto.randomUUID)?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now().toString(36)}
-function localKey(code,id){return 'dito-v3-'+code+'-'+id}
-function loadMyData(){try{return JSON.parse(localStorage.getItem(localKey(roomCode,playerId))||'null')}catch{return null}}
-function saveMyData(){if(myData&&roomCode&&playerId){try{localStorage.setItem(localKey(roomCode,playerId),JSON.stringify(myData))}catch{}}}
-function freshData(){return {playerId:playerId,name:roomName,round:1,progress:0,answers:{},marks:{},done:false}}
-function ensureRoundData(r){if(!Array.isArray(myData.answers[r]))myData.answers[r]=Array(9).fill('');if(!Array.isArray(myData.marks[r]))myData.marks[r]=Array(9).fill(null)}
-function currentCategory(){return session?session.category:category}
-function currentMaxRounds(){return session?session.maxRounds:maxRounds}
-function questionDeck(){
- const cat=currentCategory(),code=roomCode||'local',pool=(cat==='all'?Object.values(bank).flat():Array.isArray(bank[cat])?bank[cat]:Object.values(bank).flat()).slice();
- let seed=2166136261;const s=code+'|'+cat;for(let i=0;i<s.length;i++){seed^=s.charCodeAt(i);seed=Math.imul(seed,16777619)}
- function random(){seed+=0x6D2B79F5;let t=seed;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}
- for(let i=pool.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
- const needed=currentMaxRounds()*3,out=[];while(out.length<needed){if(!pool.length)return out;out.push(pool[out.length%pool.length]||pool.shift())}
- return out.slice(0,needed)
-}
-function questionsForRound(r){const d=questionDeck();return d.slice((r-1)*3,(r-1)*3+3)}
-function roomClientInit(){if(roomClient)return roomClient;if(!window.supabase||!window.supabase.createClient)throw new Error('Не загрузилась библиотека Supabase. Проверь подключение к интернету.');roomClient=window.supabase.createClient(roomSupabase.url,roomSupabase.key);return roomClient}
-function roomId(){const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let x='';for(let i=0;i<8;i++)x+=chars[Math.floor(Math.random()*chars.length)];return x}
-function roomStatus(t){roomStatusText=t;const e=document.getElementById('roomStatus');if(e)e.textContent=t}
-function presencePeople(){
- if(!roomChannel)return[];
- const state=roomChannel.presenceState()||{},seen=new Map();
- Object.values(state).flat().forEach(p=>{if(p&&p.playerId&&!seen.has(p.playerId))seen.set(p.playerId,{id:p.playerId,name:p.name||'Игрок',joinedAt:p.joinedAt||0})});
- return [...seen.values()].sort((a,b)=>a.id.localeCompare(b.id));
-}
-function gamePeople(){if(session&&Array.isArray(session.roster)&&session.roster.length)return session.roster;return presencePeople()}
-function localPublicState(){
- if(!myData)return null;
- const safeAnswers={};
- Object.keys(myData.answers||{}).forEach(r=>{const n=+r,a=myData.answers[r]||[];if(n<myData.round||(n===myData.round&&myData.progress>=3))safeAnswers[r]=a.slice()});
- return {playerId:playerId,name:roomName,round:myData.round,progress:myData.progress,answers:safeAnswers,marks:JSON.parse(JSON.stringify(myData.marks||{})),done:!!myData.done,score:totalScore(myData),updatedAt:Date.now()};
-}
+const app=document.getElementById('app'),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let roomClient=null,roomChannel=null,roomCode='',roomName='',playerId='',emoji='🌸',session=null,game=null,myData=null,playerStates={},statusText='',pendingCell=null,localSettings={players:4,rounds:3,category:'all'};
+function id(){return window.crypto&&crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now().toString(36)}
+function roomId(){const s='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let out='';for(let i=0;i<8;i++)out+=s[Math.floor(Math.random()*s.length)];return out}
+function full(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}
+function keyFor(c,p){return 'dito-v4-'+c+'-'+p}
+function loadData(){try{return JSON.parse(localStorage.getItem(keyFor(roomCode,playerId))||'null')}catch(e){return null}}
+function saveData(){if(myData&&roomCode)try{localStorage.setItem(keyFor(roomCode,playerId),JSON.stringify(myData))}catch(e){}}
+function freshData(){return {playerId:playerId,name:roomName,emoji:emoji,boards:{},assignments:{},readyKey:''}}
+function boardData(r){if(!myData.boards[r])myData.boards[r]=Array(9).fill('');if(!myData.assignments[r])myData.assignments[r]={};return myData.boards[r]}
+function assignments(r){if(!myData.assignments[r])myData.assignments[r]={};return myData.assignments[r]}
+function roomClientInit(){if(roomClient)return roomClient;if(!window.supabase||!window.supabase.createClient)throw new Error('Не загрузилась библиотека Supabase. Проверь соединение.');roomClient=window.supabase.createClient(roomSupabase.url,roomSupabase.key);return roomClient}
+function roomStatus(t){statusText=t;const e=document.getElementById('roomStatus');if(e)e.textContent=t}
+function localPublic(){return {playerId:playerId,name:roomName,emoji:emoji,boards:myData.boards,assignments:myData.assignments,readyKey:myData.readyKey,updatedAt:Date.now()}}
+function sendMyState(){if(!roomChannel||!myData)return;saveData();roomChannel.send({type:'broadcast',event:'player-state',payload:localPublic()})}
+function acceptPlayerState(p){if(!p||!p.playerId)return;const old=playerStates[p.playerId];if(!old||(+p.updatedAt||0)>=(+old.updatedAt||0))playerStates[p.playerId]=p;render()}
 function sendSession(){if(roomChannel&&session)roomChannel.send({type:'broadcast',event:'session',payload:session})}
-function sendMyState(){saveMyData();if(roomChannel){const p=localPublicState();if(p)roomChannel.send({type:'broadcast',event:'player-state',payload:p})}}
-function acceptSession(p){
- if(!p||p.code!==roomCode)return;
- if(!session){session=p;maxPlayers=p.expectedPlayers||4;maxRounds=p.maxRounds||3;category=p.category||'all';roomStatusText='Подключено к игре';if(!myData)myData=loadMyData()||freshData();saveMyData();render()}
- else if(p.roster&&!session.roster){session.roster=p.roster;session.started=true;render()}
- if(p.finished&&!session.finished){session.finished=true;render()}
- maybeStart();
-}
-function acceptPlayerState(p){
- if(!p||!p.playerId||p.playerId===playerId)return;
- const old=playerStates[p.playerId];
- if(!old||(+p.updatedAt||0)>=(+old.updatedAt||0))playerStates[p.playerId]=p;
- render();maybeAdvance();
-}
-function roomConnect(code,name,creating,settings){
- roomCode=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);
- roomName=String(name||'').trim().slice(0,25);
+function sendGame(){if(roomChannel&&game){game.updatedAt=Date.now();roomChannel.send({type:'broadcast',event:'game',payload:game});render()}}
+function acceptSession(p){if(!p||p.code!==roomCode)return;session=p;localSettings={players:p.expectedPlayers||4,rounds:p.maxRounds||3,category:p.category||'all'};if(Array.isArray(p.roster)&&p.roster.length)session.roster=p.roster;if(p.started&&!game&&p.game)game=p.game;render();maybeStart()}
+function acceptGame(p){if(!p||p.code!==roomCode)return;if(!game||(+p.updatedAt||0)>=(+game.updatedAt||0)){game=p;pendingCell=null;render()}}
+function presencePeople(){if(!roomChannel)return[];const st=roomChannel.presenceState()||{},m=new Map();Object.values(st).flat().forEach(p=>{if(p&&p.playerId&&!m.has(p.playerId))m.set(p.playerId,{id:p.playerId,name:p.name||'Игрок',emoji:p.emoji||'🌸',joinedAt:p.joinedAt||0})});return [...m.values()].sort((a,b)=>(a.joinedAt-b.joinedAt)||a.id.localeCompare(b.id))}
+function seedInt(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function optionsFor(r,q){const cat=session?session.category:'all',pool=(cat==='all'?Object.values(bank).flat():Array.isArray(bank[cat])?bank[cat]:Object.values(bank).flat());if(pool.length<2)return ['Классика','Абсурд и юмор'];let n=seedInt(roomCode+'|'+r+'|'+q+'|'+cat),a=n%pool.length,b=(Math.floor(n/97)+1)%pool.length;if(a===b)b=(b+1)%pool.length;return [pool[a],pool[b]]}
+function initialGame(roster){const r={code:roomCode,round:1,question:0,phase:'choose',currentPlayer:0,options:[],topic:'',spokenWords:[],spokenLog:[],roundScores:{},finalReason:''};r.options=optionsFor(1,0);return r}
+function maybeStart(){if(!session||session.started||!roomChannel)return;const ppl=presencePeople();if(ppl.length<session.expectedPlayers)return;const roster=ppl.slice(0,session.expectedPlayers).map(p=>({id:p.id,name:p.name,emoji:p.emoji}));session.roster=roster;session.started=true;game=initialGame(roster);session.game=game;roomStatus('Все игроки подключились — игра начинается.');sendSession();sendGame();sendMyState()}
+function getRoster(){return session&&Array.isArray(session.roster)?session.roster:presencePeople().map(p=>({id:p.id,name:p.name,emoji:p.emoji}))}
+function myIndex(){return getRoster().findIndex(p=>p.id===playerId)}
+function isMyTurn(){return !!game&&game.currentPlayer===myIndex()}
+function currentKey(){return game?game.round+'-'+game.question:''}
+function myReady(){return !!myData&&myData.readyKey===currentKey()}
+function stateFor(p){return p.id===playerId?localPublic():playerStates[p.id]}
+function allReady(){const ro=getRoster();return !!game&&ro.length>0&&ro.every(p=>{const s=stateFor(p);return s&&s.readyKey===currentKey()})}
+function roomConnect(code,name,face,creating,settings){
+ roomCode=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);roomName=String(name||'').trim().slice(0,24);emoji=emojiOptions.includes(face)?face:'🌸';
  if(roomCode.length<6){roomStatus('Код комнаты должен содержать не менее 6 символов.');return}
- if(!roomName){roomStatus('Сначала укажи своё имя.');return}
- try{roomClientInit()}catch(e){roomStatus(e.message);return}
- playerId=sessionStorage.getItem('dito-player-'+roomCode)||makeId();sessionStorage.setItem('dito-player-'+roomCode,playerId);
- myData=loadMyData()||freshData();myData.name=roomName;myData.playerId=playerId;playerStates={};
- if(creating){session={code:roomCode,expectedPlayers:+settings.players,maxRounds:+settings.rounds,category:settings.category,roster:null,started:false,finished:false};maxPlayers=session.expectedPlayers;maxRounds=session.maxRounds;category=session.category}
+ if(!roomName){roomStatus('Введи своё имя.');return}
+ try{roomClientInit()}catch(e){roomStatus(e.message);render();return}
+ playerId=sessionStorage.getItem('dito-player-'+roomCode)||id();sessionStorage.setItem('dito-player-'+roomCode,playerId);
+ myData=loadData()||freshData();myData.name=roomName;myData.emoji=emoji;myData.playerId=playerId;playerStates={};game=null;
  if(roomChannel)roomClient.removeChannel(roomChannel);
+ if(creating){session={code:roomCode,expectedPlayers:+settings.players,maxRounds:+settings.rounds,category:settings.category,roster:null,started:false,game:null}}
  roomChannel=roomClient.channel('dito:'+roomCode,{config:{broadcast:{self:false},presence:{key:playerId}}});
  roomChannel.on('broadcast',{event:'session'},({payload})=>acceptSession(payload))
- .on('broadcast',{event:'session-request'},()=>{if(session)sendSession();sendMyState()})
+ .on('broadcast',{event:'session-request'},()=>{if(session){sendSession();if(game)sendGame();sendMyState()}})
+ .on('broadcast',{event:'game'},({payload})=>acceptGame(payload))
  .on('broadcast',{event:'player-state'},({payload})=>acceptPlayerState(payload))
- .on('broadcast',{event:'finish-game'},({payload})=>{if(session){session.finished=true;session.finishBy=payload&&payload.name||'';sendSession();render()}})
  .on('presence',{event:'sync'},()=>{maybeStart();render()})
  .subscribe(async status=>{
-   if(status==='SUBSCRIBED'){
-    await roomChannel.track({playerId:playerId,name:roomName,joinedAt:Date.now()});
-    const u=new URL(location.href);u.searchParams.set('room',roomCode);history.replaceState({},'',u.toString());
-    localStorage.setItem('dito-name-'+roomCode,roomName);
-    roomStatus(creating?'Комната создана — ждём игроков.':'Подключено — запрашиваем настройки игры.');
-    if(creating)sendSession();
-    roomChannel.send({type:'broadcast',event:'session-request',payload:{playerId:playerId}});
-    sendMyState();render();maybeStart()
-   }else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED'){roomStatus('Не удалось подключиться. Проверь Supabase Realtime и интернет.')}
+  if(status==='SUBSCRIBED'){
+   await roomChannel.track({playerId:playerId,name:roomName,emoji:emoji,joinedAt:Date.now()});
+   const u=new URL(location.href);u.searchParams.set('room',roomCode);history.replaceState({},'',u.toString());
+   localStorage.setItem('dito-name-'+roomCode,roomName);localStorage.setItem('dito-emoji-'+roomCode,emoji);
+   roomStatus(creating?'Комната создана. Отправь друзьям код или ссылку.':'Подключено. Получаем настройки комнаты.');
+   if(creating){sendSession()}else roomChannel.send({type:'broadcast',event:'session-request',payload:{playerId:playerId}});
+   sendMyState();render();maybeStart();
+  }else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED'){roomStatus('Не удалось подключиться к комнате. Проверь Supabase Realtime и интернет.');render()}
  });
- roomStatus(creating?'Создаём комнату…':'Подключаемся…');render();
+ roomStatus(creating?'Создаём комнату…':'Подключаемся…');render()
 }
-function maybeStart(){
- if(!session||session.roster||!roomChannel)return;
- const people=presencePeople();
- if(people.length>=session.expectedPlayers){
-  session.roster=people.slice(0,session.expectedPlayers).map(p=>({id:p.id,name:p.name}));
-  session.started=true;roomStatus('Все игроки на месте — игра началась.');sendSession();render();
- }
-}
-function roomCreate(){
- const name=(document.getElementById('playerName')||{}).value||'';
- if(!name.trim()){alert('Напиши своё имя перед созданием комнаты.');return}
- maxPlayers=+(document.getElementById('playerCount')||{}).value||4;
- maxRounds=+(document.getElementById('rounds')||{}).value||3;
- category=(document.getElementById('category')||{}).value||'all';
- roomConnect(roomId(),name,true,{players:maxPlayers,rounds:maxRounds,category:category});
- document.getElementById('roomDialog').showModal();roomRefresh()
-}
-function roomJoin(){
- const code=document.getElementById('joinRoomCode').value;
- const name=document.getElementById('joinPlayerName').value.trim();
- if(!name){roomStatus('Введи имя, под которым тебя увидят игроки.');return}
- roomConnect(code,name,false);document.getElementById('roomDialog').close()
-}
-function roomOpenDialog(){document.getElementById('roomDialog').showModal();roomRefresh()}
-function roomCopyLink(){
- if(!roomCode)return;
- const u=new URL(location.href);u.searchParams.set('room',roomCode);
- navigator.clipboard.writeText(u.toString()).then(()=>roomStatus('Ссылка скопирована. Отправь её игрокам.')).catch(()=>roomStatus('Скопируй ссылку: '+u.toString()));
-}
-function roomRefresh(){
- const b=document.getElementById('roomOpen');if(b)b.textContent=roomCode?'Комната · '+roomCode:'Подключиться';
- const c=document.getElementById('roomCodeDisplay');if(c)c.textContent=roomCode||'—';
- const l=document.getElementById('roomLinkDisplay');if(l&&roomCode){const u=new URL(location.href);u.searchParams.set('room',roomCode);l.textContent=u.toString()}
- const st=document.getElementById('roomStatus');if(st)st.textContent=roomStatusText;
-}
-function scoreForRound(data,r){
- const marks=(data&&data.marks&&data.marks[r])||[];let base=marks.reduce((sum,v)=>sum+(v!==null&&v!==undefined?+v:0),0),bonus=0;
- const lines=[[0,1,2,3],[3,4,5,2],[6,7,8,1],[0,3,6,1],[1,4,7,2],[2,5,8,3]];
- lines.forEach(([a,b,c,value])=>{if(marks[a]!=null&&marks[b]!=null&&marks[c]!=null&&+marks[a]>0&&+marks[b]>0&&+marks[c]>0)bonus+=value});
- return {base:base,bonus:bonus,total:base+bonus};
-}
-function totalScore(data){let sum=0;if(!data)return 0;for(let r=1;r<=currentMaxRounds();r++)sum+=scoreForRound(data,r).total;return sum}
-function markCount(data,r){const m=(data&&data.marks&&data.marks[r])||[];return m.filter(x=>x!==null&&x!==undefined).length}
-function allAnswersSubmitted(r){
- if(!session||!session.roster||!session.roster.length)return false;
- return session.roster.every(p=>{const x=p.id===playerId?localPublicState():playerStates[p.id];return !!x&&(x.done||x.round>r||(x.round===r&&x.progress>=3))});
-}
-function allMarked(r){
- if(!session||!session.roster||!session.roster.length)return false;
- return session.roster.every(p=>{const x=p.id===playerId?localPublicState():playerStates[p.id];return !!x&&(x.done||x.round>r||markCount(x,r)>=9)});
-}
-function maybeAdvance(){
- if(!session||session.finished||!myData||myData.progress<3||!allAnswersSubmitted(myData.round)||!allMarked(myData.round)||advanceTimer)return;
- const r=myData.round;
- advanceTimer=setTimeout(()=>{advanceTimer=null;if(!session||session.finished||myData.round!==r||!allMarked(r))return;
-  if(r>=currentMaxRounds()){myData.done=true;sendMyState();render()}
-  else{myData.round=r+1;myData.progress=0;ensureRoundData(myData.round);sendMyState();render()}
- },1800);
-}
-function phaseNow(){
- if(!roomCode)return'home';
- if(!session||!session.roster)return'lobby';
- if(session.finished||myData&&myData.done)return'end';
- if(!myData)return'lobby';
- if(myData.progress<3)return'write';
- if(!allAnswersSubmitted(myData.round))return'waiting';
- return'compare';
-}
-function reset(){if(roomChannel){roomClient.removeChannel(roomChannel);roomChannel=null}location.href=location.pathname}
-function closeRules(){document.getElementById('rules').close()}
-function boardPreview(roundNo){
- const words=(myData&&myData.answers&&myData.answers[roundNo])||Array(9).fill('');
- return '<div class="mini-board">'+words.map((w,i)=>'<div class="mini-word '+(w?'filled':'')+'">'+esc(w||('Слово '+(i+1)))+'</div>').join('')+'</div>'
-}
-function lobbyHtml(){
- const people=presencePeople(),expected=session?session.expectedPlayers:maxPlayers;
- const roster=people.map((p,i)=>'<div class="player" style="background:'+colors[i%colors.length]+'"><b>'+icons[i%icons.length]+'</b>'+esc(p.name)+(p.id===playerId?' · это ты':'')+'</div>').join('');
- const got=session&&session.roster?session.roster.length:people.length;
- return '<div class="hero"><span class="tag">Игра без ведущего</span><h1>Ждём игроков</h1><p>Игра начнётся автоматически, когда подключатся все: '+got+' из '+expected+'.</p><div class="grid roster-grid">'+(roster||'<p>Пока только ты. Скопируй ссылку из кнопки «Комната» и отправь друзьям.</p>')+'</div><div class="panel"><p><b>Код комнаты:</b> <span class="room-code">'+esc(roomCode)+'</span></p><p class="room-share">'+esc(location.href)+'</p><button class="alt" onclick="roomCopyLink()">Скопировать ссылку</button></div><p class="muted">Каждый играет со своего устройства: вписывает слова в свою таблицу и отмечает совпадения.</p></div>'
-}
-function homeHtml(){
- const opts=Object.entries(categoryNames).map(([k,v])=>'<option value="'+esc(k)+'" '+(k===category?'selected':'')+'>'+esc(v)+'</option>').join('');
- return '<div class="hero"><span class="tag">3–7 игроков · личная таблица у каждого</span><h1>Думайте<br><span style="color:#7444b4">на одной волне!</span> ✨</h1><p>У каждого игрока своё устройство и своя таблица. Игра сама ведёт раунды и считает очки — ведущий не нужен.</p></div><div class="panel"><h2>Создать игру</h2><div class="setup-grid"><label>Твоё имя<input id="playerName" maxlength="25" placeholder="Например, Аня" autocomplete="nickname"></label><label>Игроков<select id="playerCount">'+[3,4,5,6,7].map(n=>'<option value="'+n+'" '+(n===maxPlayers?'selected':'')+'>'+n+'</option>').join('')+'</select></label><label>Раундов<select id="rounds">'+Array.from({length:10},(_,i)=>i+1).map(n=>'<option value="'+n+'" '+(n===maxRounds?'selected':'')+'>'+n+'</option>').join('')+'</select></label><label>Темы<select id="category">'+opts+'</select></label></div><div class="row" style="margin-top:20px"><button onclick="roomCreate()">Создать комнату →</button><button class="alt" onclick="roomOpenDialog()">Подключиться по коду</button></div><p class="muted">После создания отправь друзьям ссылку или код. Никаких аккаунтов не нужно.</p></div>'
-}
-function playerProgress(){
- if(!session||!session.roster)return'';
- return session.roster.map((p,i)=>{const x=p.id===playerId?localPublicState():playerStates[p.id];const n=x?Math.min(x.progress||0,3):0;const done=x&&(x.done||x.round>myData.round||x.progress>=3);return '<div class="progress-person '+(done?'is-ready':'')+'"><span>'+icons[i%icons.length]+' '+esc(p.name)+'</span><b>'+(done?'✓ готово':n+' из 3 тем')+'</b></div>'}).join('')
-}
-function writeHtml(){
- const r=myData.round,p=myData.progress,q=questionsForRound(r)[p];ensureRoundData(r);
- const draftKey=r+'-'+p,drafts=myData.drafts||{},draft=Array.isArray(drafts[draftKey])?drafts[draftKey]:['','',''];
- const old=(myData.answers[r]||Array(9).fill(''));
- return '<div class="statusbar"><span>Раунд '+r+' / '+currentMaxRounds()+'</span><span>Тема '+(p+1)+' / 3</span></div><div class="bigcard"><span class="tag">Твоя тема</span><h1>'+esc(q)+'</h1></div><div class="panel"><h2>Запиши три ассоциации</h2><p>Ответы видны только тебе, пока все игроки не завершат три темы этого раунда.</p><div class="answer-inputs">'+[0,1,2].map(i=>'<label>Слово '+(p*3+i+1)+'<input id="draft'+i+'" maxlength="40" value="'+esc(draft[i]||old[p*3+i]||'')+'" placeholder="Твоя ассоциация" autocomplete="off"></label>').join('')+'</div><div class="row"><button onclick="submitPrompt()">Сохранить слова →</button></div></div><div class="panel"><h2>Твоя таблица</h2>'+boardPreview(r)+'</div><div class="panel"><h2>Игроки в комнате</h2><div class="progress-list">'+playerProgress()+'</div></div>'
-}
-function waitingHtml(){
- const waiting=session.roster.filter(p=>{const x=p.id===playerId?localPublicState():playerStates[p.id];return !x||!(x.done||x.round>myData.round||(x.round===myData.round&&x.progress>=3))}).map(p=>esc(p.name));
- return '<div class="hero"><span class="tag">Твоя таблица сохранена</span><h1>Ждём остальные ответы</h1><p>Как только все закончат три темы, проверка совпадений начнётся автоматически.</p><div class="panel">'+boardPreview(myData.round)+'<p>Осталось: '+(waiting.join(', ')||'синхронизация…')+'</p><div class="progress-list">'+playerProgress()+'</div></div></div>'
-}
-function peerAnswerHtml(index,r){
- const own=(myData.answers[r]||[])[index]||'',needle=String(own).trim().toLocaleLowerCase(),exact=[];
- const other=session.roster.filter(p=>p.id!==playerId);
- const details=other.map(p=>{const st=playerStates[p.id],words=st&&st.answers&&st.answers[r]||[];const matches=words.filter(w=>String(w||'').trim().toLocaleLowerCase()===needle);if(matches.length)exact.push(p.name);return '<div class="peer-answers"><b>'+icons[session.roster.indexOf(p)%icons.length]+' '+esc(p.name)+'</b>: '+esc(words.filter(Boolean).join(' · ')||'ещё не прислал(а)')+'</div>'}).join('');
- return '<p class="match-hint">'+(exact.length?'Точное совпадение у: '+esc(exact.join(', ')):'Проверь похожие слова у остальных — синонимы тоже считаются.')+'</p><details class="answer-peek"><summary>Ответы остальных игроков</summary>'+details+'</details>'
-}
-function compareHtml(){
- const r=myData.round;ensureRoundData(r);
- const words=myData.answers[r]||Array(9).fill(''),marks=myData.marks[r]||Array(9).fill(null),sc=scoreForRound(myData,r);
- const cells=Array.from({length:9},(_,i)=>{
-  const v=marks[i],label=v===3?'★ +3':v===1?'✓ +1':v===0?'× 0':'Выбери совпадение';
-  return '<div class="word-cell"><span class="cell-index">'+(i+1)+'</span><b class="own-word">'+esc(words[i])+'</b>'+peerAnswerHtml(i,r)+'<div class="match-options"><button class="small '+(v===3?'selected-match':'')+'" onclick="setMark('+i+',3)">★ +3</button><button class="small '+(v===1?'selected-match':'')+'" onclick="setMark('+i+',1)">✓ +1</button><button class="small alt '+(v===0?'selected-match':'')+'" onclick="setMark('+i+',0)">× 0</button></div><span class="current-mark">'+label+'</span></div>'
- }).join('');
- const complete=markCount(myData,r)>=9,allDone=allMarked(r);
- return '<div class="statusbar"><span>Раунд '+r+' / '+currentMaxRounds()+'</span><span>Время совпадений · '+markCount(myData,r)+' / 9</span></div><div class="hero compact-hero"><span class="tag">ТВОЯ ТАБЛИЦА</span><h1>Отметь совпадения</h1><p>Сравни каждое своё слово с ответами игроков. Игра сразу пересчитает очки.</p></div><div class="panel"><div class="word-grid">'+cells+'</div><div class="score-live"><span>Совпали ровно у двоих: <b>'+marks.filter(x=>x===3).length+'</b> × 3</span><span>Совпали у троих и более: <b>'+marks.filter(x=>x===1).length+'</b> × 1</span><span>Бонус за линии: <b>+'+sc.bonus+'</b></span><strong>Очки за раунд: '+sc.total+'</strong></div><div class="progress-list">'+playerProgress()+'</div><p class="muted">'+(complete?(allDone?'Все таблицы отмечены — следующий раунд начнётся автоматически.':'Твоя таблица готова. Ждём остальных игроков.'):'Отметь статус каждого слова. Если совпало с одним игроком — +3; с двумя и более — +1; если ни с кем — 0.')+'</p></div>'
-}
-function endHtml(){
- const people=gamePeople(),records=people.map((p,i)=>{const x=p.id===playerId?localPublicState():playerStates[p.id];return {p:p,i:i,score:x?totalScore(x):0,done:!!(x&&x.done)}}).sort((a,b)=>b.score-a.score);
- return '<div class="hero"><div class="medal">🏆</div><span class="tag">ИТОГ ИГРЫ</span><h1>На одной волне!</h1><p>Очки посчитаны по личным таблицам игроков.</p></div><div class="panel">'+records.map((x,i)=>'<div class="player final-player" style="background:'+colors[x.i%colors.length]+'"><strong>'+icons[x.i%icons.length]+' '+esc(x.p.name)+(x.done?' · завершил(а)':'')+'</strong><b>'+x.score+'</b></div>').join('')+'<div class="row" style="margin-top:20px"><button class="alt" onclick="roomOpenDialog()">Код и ссылка комнаты</button></div></div>'
-}
-function render(){
- const phase=phaseNow();let s='';
- if(phase==='home')s=homeHtml();
- else if(phase==='lobby')s=lobbyHtml();
- else if(phase==='write')s=writeHtml();
- else if(phase==='waiting')s=waitingHtml();
- else if(phase==='compare')s=compareHtml();
- else s=endHtml();
- app.innerHTML=s;
- const finish=document.getElementById('finishBtn');if(finish)finish.classList.toggle('hidden',!roomCode||phase==='home'||phase==='lobby'||phase==='end');
- roomRefresh()
-}
-function submitPrompt(){
- if(!myData||!session||!session.roster)return;
- const vals=[0,1,2].map(i=>document.getElementById('draft'+i).value.trim());
- if(vals.some(v=>!v)){alert('Заполни все три поля.');return}
- if(new Set(vals.map(v=>v.toLocaleLowerCase())).size<3){alert('В одной теме нужны три разных ответа.');return}
- const r=myData.round,p=myData.progress;ensureRoundData(r);
- vals.forEach((v,i)=>myData.answers[r][p*3+i]=v);
- myData.progress=p+1;myData.drafts={};sendMyState();render()
-}
-function setMark(i,value){
- if(!myData)return;ensureRoundData(myData.round);myData.marks[myData.round][i]=value;
- sendMyState();render();maybeAdvance()
-}
-function finishGame(){
- if(!session||session.finished||!confirm('Завершить игру для всех и показать текущий итог?'))return;
- session.finished=true;sendMyState();roomChannel&&roomChannel.send({type:'broadcast',event:'finish-game',payload:{name:roomName}});
- render()
-}
-function roomDialogContent(){
- const roomMarkup='<h2>Подключиться к игре</h2><p class="muted">Введи своё имя и код. По ссылке код подставится автоматически.</p><div class="room-tools"><label>Код комнаты<input id="joinRoomCode" maxlength="8" autocomplete="off" placeholder="Например, 7K4M9Q2P"></label><label>Твоё имя<input id="joinPlayerName" maxlength="25" placeholder="Как тебя будут звать?"></label><button id="joinRoomButton">Подключиться →</button><div class="room-status" id="roomStatus">'+esc(roomStatusText)+'</div><div class="muted">Код этой комнаты: <b class="room-code" id="roomCodeDisplay">—</b></div><div class="room-share" id="roomLinkDisplay"></div><button class="alt small" id="copyRoomLinkButton">Скопировать ссылку</button><button class="alt small" id="closeRoomButton">Закрыть</button></div>';
- const d=document.createElement('dialog');d.id='roomDialog';d.innerHTML=roomMarkup;document.body.appendChild(d);
- document.getElementById('joinRoomButton').onclick=roomJoin;
- document.getElementById('copyRoomLinkButton').onclick=roomCopyLink;
- document.getElementById('closeRoomButton').onclick=()=>d.close();
-}
-function roomButtonSetup(){
- const row=document.querySelector('header .row');
- const room=document.createElement('button');room.id='roomOpen';room.className='alt small';room.textContent='Подключиться';room.onclick=roomOpenDialog;row.prepend(room);
- const finish=document.createElement('button');finish.id='finishBtn';finish.className='small hidden';finish.textContent='Завершить игру';finish.onclick=finishGame;row.prepend(finish)
-}
-function initialRoomLink(){
- const code=new URLSearchParams(location.search).get('room');if(!code)return;
- document.getElementById('joinRoomCode').value=code.toUpperCase();
- const remembered=localStorage.getItem('dito-name-'+code);if(remembered)document.getElementById('joinPlayerName').value=remembered;
- document.getElementById('roomDialog').showModal()
-}
-function init(){
- document.getElementById('rules').innerHTML='<h2>Правила DITO!</h2><p>Игроки подключаются по коду или ссылке с разных устройств. Комната ждёт заданное количество участников и автоматически начинает игру, когда все подключились. Ведущего нет.</p><p>На каждую тему каждый игрок вписывает три разных слова в свою таблицу. Когда все завершат три темы раунда, откроется общая проверка: все ответы видны, каждый отмечает совпадения в своей таблице.</p><p>За слово, которое есть ровно у двух игроков, каждый из них получает 3 очка. Если слово есть у троих или более игроков — каждый получает 1 очко. Если слово только у тебя — 0. Синонимы можно считать совпадением, если все согласны.</p><p>За заполненную совпадающими словами строку или колонку добавляется бонус, указанный на поле. Баллы пересчитываются автоматически. Когда все игроки отметят таблицы, следующий раунд начнётся сам.</p><button class="alt" onclick="closeRules()">Закрыть</button>';
- roomDialogContent();roomButtonSetup();render();initialRoomLink()
-}
-document.addEventListener('input',e=>{if(e.target&&e.target.id&&e.target.id.indexOf('draft')===0&&myData){myData.drafts=myData.drafts||{};const p=myData.progress,k=myData.round+'-'+p;myData.drafts[k]=[0,1,2].map(i=>(document.getElementById('draft'+i)||{}).value||'');saveMyData()}});
-window.addEventListener('beforeunload',()=>{if(roomChannel&&roomClient)roomClient.removeChannel(roomChannel)});
-init();
-</script></html>
+function nameValue(){return (document.getElementById('playerName')||{}).value||''}
+function selectedEmoji(){return document.querySelector('#emojiChoices .selected')?.dataset.emoji||'🌸'}
+function setEmoji(e){document.querySelectorAll('#emojiChoices button').forEach(b=>b.classList.toggle('selected',b.dataset.emoji===e));const x=document.getElementById('selectedEmoji');if(x)x.value=e}
+function emojiPicker(value){return '<div class="emoji-picker" id="emojiChoices">'+emojiOptions.map(e=>'<button type="button" class="emoji-choice '+(e===value?'selected':'')+'" data-emoji="'+e+'" onclick="setEmoji(\''+e+'\')">'+e+'</button>').join('')+'</div><input type="hidden" id="selectedEmoji" value="'+value+'">'}
+function makeHome(){const cats=Object.keys(categoryNames).map(k=>'<option value="'+k+'" '+(k===localSettings.category?'selected':'')+'>'+categoryNames[k]+'</option>').join('');const r=Array.from({length:10},(_,i)=>i+1);return '<div class="hero"><span class="tag">DITO! · 3–7 игроков · без ведущего</span><h1>На одной волне? 👀</h1><p>Выбирайте темы по очереди, заполняйте свою таблицу и считайте совпадения вместе.</p></div><div class="panel"><h2>Создать комнату</h2><label>Твоё имя<input id="playerName" maxlength="24" value="'+esc(localStorage.getItem('dito-last-name')||'')+'" placeholder="Как тебя звать?"></label><p>Выбери смайлик</p>'+emojiPicker(localStorage.getItem('dito-last-emoji')||'🌸')+'<div class="settings-row"><label>Игроков<select id="playerCount">'+[3,4,5,6,7].map(n=>'<option value="'+n+'" '+(n===localSettings.players?'selected':'')+'>'+n+'</option>').join('')+'</select></label><label>Раундов<select id="rounds">'+r.map(n=>'<option '+(n===localSettings.rounds?'selected':'')+'>'+n+'</option>').join('')+'</select></label><label>Темы<select id="category">'+cats+'</select></label></div><button onclick="createRoom()">Создать комнату →</button></div><div class="panel"><h2>Подключиться к комнате</h2><label>Код комнаты или ссылка<input id="joinCode" value="'+esc(new URLSearchParams(location.search).get('room')||'')+'" placeholder="Например, 7K4M9Q2P"></label><label>Твоё имя<input id="joinName" maxlength="24" value="'+esc(localStorage.getItem('dito-last-name')||'')+'" placeholder="Как тебя звать?"></label><p>Выбери смайлик</p>'+emojiPickerJoin(localStorage.getItem('dito-last-emoji')||'🌸')+'<button class="alt" onclick="joinRoom()">Подключиться →</button><div id="roomStatus" class="muted">'+esc(statusText)+'</div></div>'}
+function emojiPickerJoin(value){return '<div class="emoji-picker" id="joinEmojiChoices">'+emojiOptions.map(e=>'<button type="button" class="emoji-choice '+(e===value?'selected':'')+'" data-emoji="'+e+'" onclick="setJoinEmoji(\''+e+'\')">'+e+'</button>').join('')+'</div><input type="hidden" id="joinSelectedEmoji" value="'+value+'">'}
+function setJoinEmoji(e){document.querySelectorAll('#joinEmojiChoices button').forEach(b=>b.classList.toggle('selected',b.dataset.emoji===e));const x=document.getElementById('joinSelectedEmoji');if(x)x.value=e}
+function createRoom(){const n=(document.getElementById('playerName').value||'').trim();if(!n){alert('Введи имя.');return}const face=document.getElementById('selectedEmoji').value;localStorage.setItem('dito-last-name',n);localStorage.setItem('dito-last-emoji',face);const settings={players:+document.getElementById('playerCount').value,rounds:+document.getElementById('rounds').value,category:document.getElementById('category').value};roomConnect(roomId(),n,face,true,settings)}
+function joinRoom(){const field=document.getElementById('joinCode').value.trim();const code=(field.match(/[A-Za-z0-9]{6,8}/g)||[]).slice(-1)[0]||'';const n=(document.getElementById('joinName').value||'').trim();if(!code){alert('Введи код комнаты или ссылку.');return}if(!n){alert('Введи имя.');return}const face=document.getElementById('joinSelectedEmoji').value;localStorage.setItem('dito-last-name',n);localStorage.setItem('dito-last-emoji',face);roomConnect(code,n,face,false)}
+function copyRoom(){const u=new URL(location.href);u.searchParams.set('room',roomCode);navigator.clipboard.writeText(u.toString()).then(()=>roomStatus('Ссылка скопирована.')).catch(()=>roomStatus('Код комнаты: '+roomCode))}
+function goHome(){if(game&&!['final','round-summary'].includes(game.phase)&&!confirm('Выйти из игры и вернуться на главную?'))return;if(roomChannel&&roomClient)roomClient.removeChannel(roomChannel);roomChannel=null;roomCode='';roomName='';playerId='';session=null;game=null;myData=null;playerStates={};statusText='';const u=new URL(location.href);u.searchParams.delete('room');history.replaceState({},'',u.toString());render()}
+function playersHtml(){return getRoster().map((p,i)=>'<div class="player" style="background:'+colors[i%colors.length]+'"><b>'+esc(p.emoji||'🌸')+' '+esc(p.name)+'</b><span class="muted">'+(playerStates[p.id]&&playerStates[p.id].readyKey===currentKey()?'✓ Готов':'')+'</span></div>').join('')}
+function lobbyHtml(){return '<div class="hero"><span class="tag">КОМНАТА '+esc(roomCode)+'</span><h1>Ждём игроков</h1><p>Начнём автоматически, когда присоединятся все '+(session?session.expectedPlayers:0)+' игрока.</p><div class="row">'+playersHtml()+'</div><div class="panel"><p>Код: <b class="room-code">'+esc(roomCode)+'</b></p><p class="room-link">'+esc(location.href)+'</p><button onclick="copyRoom()">Скопировать ссылку</button></div><div class="muted">'+esc(statusText)+'</div></div>'}
+function turnBanner(){const p=getRoster()[game.currentPlayer];return '<div class="turn-banner"><span>СЕЙЧАС ХОДИТ</span><b>'+esc(p?p.emoji+' '+p.name:'—')+'</b></div>'}
+function progressBar(){return '<div class="statusbar"><span>Раунд '+game.round+' / '+session.maxRounds+'</span><span>Вопрос '+(game.question+1)+' / 3</span></div>'}
+function chooseHtml(){const can=isMyTurn();return progressBar()+turnBanner()+'<div class="hero"><span class="tag">ВЫБЕРИ ОДНУ ТЕМУ</span><h1>'+(can?'Твой ход — выбери тему':'Ждём выбора темы')+'</h1><p>'+(can?'Выбери одну из двух карточек.':'Сейчас выбирает '+esc((getRoster()[game.currentPlayer]||{}).name||'игрок')+'.')+'</p><div class="choices">'+game.options.map((o,i)=>'<button class="topic" '+(can?'onclick="chooseTopic('+i+')"':'disabled')+'><small>ТЕМА '+(i+1)+'</small>'+esc(o)+'</button>').join('')+'</div></div>'}
+function questionCells(){const r=game.round,q=game.question,assigned=assignments(r),used=new Set(Object.keys(assigned).flatMap(k=>assigned[k]||[])),b=boardData(r),locked=myReady(),taken=assigned[q]||[];return '<div class="personal-grid">'+b.map((v,i)=>{const usedAlready=used.has(i)&&!taken.includes(i);return '<label class="grid-entry"><small>Клетка '+(i+1)+(usedAlready?' · заполнена':'')+'</small><input maxlength="40" value="'+esc(v)+'" placeholder="Твоё слово" '+(usedAlready||locked?'disabled':'')+' oninput="editCell('+i+',this.value)"></label>'}).join('')+'</div><div class="line-bonus-labels"><span>Строки: +3 · +2 · +1</span><span>Столбцы: +1 · +2 · +3</span></div><div class="bonus-board">'+Array.from({length:3},(_,r)=>'<div class="bonus-row">'+[0,1,2].map(c=>'<span>'+((r*3+c)+1)+'</span>').join('')+'<b>+'+(3-r)+'</b></div>').join('')+'<div class="bonus-cols"><b>+1</b><b>+2</b><b>+3</b></div></div>'}
+function editCell(i,v){if(!myData||myReady())return;const b=boardData(game.round);b[i]=v;saveData();sendMyState()}
+function assignedForQuestion(q){return assignments(game.round)[q]||[]}
+function currentNewCells(){const used=new Set(Object.keys(assignments(game.round)).flatMap(k=>assignments(game.round)[k]||[]));return boardData(game.round).map((v,i)=>({v:v.trim(),i:i})).filter(x=>!used.has(x.i)&&x.v)}
+function readyButton(){if(myReady())return '<button class="alt" disabled>✓ Ты готов(а)</button>';return '<button onclick="markReady()">Готов(а) →</button>'}
+function markReady(){if(!myData||!game||game.phase!=='write')return;const fresh=currentNewCells();if(fresh.length!==3){alert('Для этого вопроса заполни ровно три свободные клетки таблицы. Размести их где удобно.');return}assignments(game.round)[game.question]=fresh.map(x=>x.i);myData.readyKey=currentKey();sendMyState();render()}
+function writeHtml(){const people=getRoster().map(p=>{const x=stateFor(p);return '<div class="ready-player">'+esc(p.emoji+' '+p.name)+' <b>'+(x&&x.readyKey===currentKey()?'✓ Готов':'Заполняет')+'</b></div>'}).join('');const next=allReady()?'<p class="muted">'+(isMyTurn()?'Все готовы. Нажми «Дальше».':'Все готовы. Ждём, пока '+esc((getRoster()[game.currentPlayer]||{}).name||'игрок')+' нажмёт «Дальше».')+'</p>':'';return progressBar()+turnBanner()+'<div class="hero compact-hero"><span class="tag">ТЕМА ВОПРОСА</span><h1>'+esc(game.topic)+'</h1><p>Каждый вводит три слова в любые свободные клетки личной таблицы, затем нажимает «Готов». Следующий вопрос появится после готовности всех и нажатия «Дальше» текущим игроком.</p></div><div class="panel"><h2>Твоя таблица</h2>'+questionCells()+'<div class="row">'+readyButton()+(isMyTurn()&&allReady()?'<button onclick="advanceQuestion()">Дальше →</button>':'')+'</div><div class="ready-list">'+people+'</div>'+next+'<div class="row"><button class="alt" onclick="startScoring()">Все карточки заполнены — начать подсчёт</button></div></div>'}
+function chooseTopic(i){if(!isMyTurn()||game.phase!=='choose')return;game.topic=game.options[i];game.phase='write';game.readyFor=currentKey();sendGame()}
+function advanceQuestion(){if(!isMyTurn()||!allReady())return;if(game.question<2){game.question++;game.currentPlayer=((game.round-1)*3+game.question)%getRoster().length;game.phase='choose';game.topic='';game.options=optionsFor(game.round,game.question);game.readyFor=currentKey()}else{game.phase='round-ready'}sendGame()}
+function startScoring(){if(!game||!['write','round-ready'].includes(game.phase))return;if(game.phase==='write'&&!confirm('Начать подсчёт сейчас? Все неозвученные карточки получат 0 очков.'))return;game.phase='scoring';game.scoreTurn=(game.round-1)*3%getRoster().length;game.spokenWords=game.spokenWords||[];game.spokenLog=game.spokenLog||[];sendGame()}
+function normalized(w){return String(w||'').trim().toLocaleLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ')}
+function allRoundWords(){return getRoster().flatMap(p=>{const s=stateFor(p),b=s&&s.boards&&s.boards[game.round]||[];return b.map((word,i)=>({player:p,word:String(word||'').trim(),index:i})).filter(x=>x.word)})}
+function unresolvedFor(p){const spoken=new Set(game.spokenWords||[]);return allRoundWords().filter(x=>x.player.id===p.id&&!spoken.has(normalized(x.word)))}
+function chooseScoreCell(i){if(!isMyTurn()||game.phase!=='scoring')return;pendingCell=i;render()}
+function sayAndNext(){if(!isMyTurn()||game.phase!=='scoring'||pendingCell===null)return;const p=getRoster()[game.currentPlayer],s=stateFor(p),w=s&&s.boards&&s.boards[game.round]&&s.boards[game.round][pendingCell];if(!w)return;const k=normalized(w);if(!game.spokenWords.includes(k))game.spokenWords.push(k);game.spokenLog.push({name:p.name,emoji:p.emoji,word:w});const n=getRoster().length;let next=(game.currentPlayer+1)%n,tries=0;while(tries<n&&unresolvedFor(getRoster()[next]).length===0){next=(next+1)%n;tries++}game.scoreTurn=next;game.currentPlayer=next;pendingCell=null;if(allRoundWords().every(x=>game.spokenWords.includes(normalized(x.word))))finishRoundScore();else sendGame()}
+function baseCellPoints(word){const k=normalized(word);if(!k||!game.spokenWords.includes(k))return 0;const players=new Set(allRoundWords().filter(x=>normalized(x.word)===k).map(x=>x.player.id));return players.size===2?3:players.size>=3?1:0}
+function scorePlayer(p){const st=stateFor(p),b=st&&st.boards&&st.boards[game.round]||Array(9).fill(''),points=b.map(baseCellPoints);let base=points.reduce((a,x)=>a+x,0),bonus=0;const lines=[[0,1,2,3],[3,4,5,2],[6,7,8,1],[0,3,6,1],[1,4,7,2],[2,5,8,3]];lines.forEach(([a,c,d,v])=>{if(points[a]>0&&points[c]>0&&points[d]>0)bonus+=v});return {base:base,bonus:bonus,total:base+bonus}}
+function roundScores(){const out={};getRoster().forEach(p=>out[p.id]=scorePlayer(p).total);return out}
+function finishRoundScore(){game.roundScores=game.roundScores||{};game.roundScores[game.round]=roundScores();game.phase='round-summary';sendGame()}
+function finishRoundNow(){if(!isMyTurn())return;finishRoundScore()}
+function beginNextRound(){if(!isMyTurn()||game.phase!=='round-summary')return;if(game.round>=session.maxRounds){game.phase='final'}else{game.round++;game.question=0;game.currentPlayer=((game.round-1)*3)%getRoster().length;game.options=optionsFor(game.round,0);game.topic='';game.phase='choose';game.spokenWords=[];game.spokenLog=[]}sendGame()}
+function earlyEnd(){if(!game||game.phase==='final')return;if(!confirm('Завершить игру сейчас? Неозвученные карточки получат 0.'))return;if(game.phase==='scoring'){game.roundScores=game.roundScores||{};game.roundScores[game.round]=roundScores()}game.phase='final';game.finalReason='Игра завершена досрочно';sendGame()}
+function totalFor(p){return Object.values(game.roundScores||{}).reduce((a,r)=>a+(+r[p.id]||0),0)}
+function lobbyHtml(){return '<div class="hero"><span class="tag">КОМНАТА '+esc(roomCode)+'</span><h1>Ждём игроков</h1><p>Игра запустится автоматически, когда соберутся все '+(session.expectedPlayers)+' участника.</p><div class="grid">'+playersHtml()+'</div><div class="panel"><p>Код комнаты: <b>'+esc(roomCode)+'</b></p><p class="room-link">'+esc(new URL(location.href).toString())+'</p><div class="row"><button onclick="copyRoom()">Скопировать ссылку</button></div><p class="muted">'+esc(statusText)+'</p></div></div>'}
+function playersHtml(){return getRoster().map((p,i)=>'<div class="player" style="background:'+colors[i%colors.length]+'"><b>'+esc(p.emoji+' '+p.name)+'</b></div>').join('')}
+function statusbar(){return '<div class="statusbar"><span>Раунд '+game.round+' / '+session.maxRounds+'</span><span>Вопрос '+Math.min(game.question+1,3)+' / 3</span></div>'}
+function turnBanner(){const p=getRoster()[game.currentPlayer];return '<div class="turn-banner"><span>СЕЙЧАС ХОДИТ</span><b>'+esc((p?p.emoji+' '+p.name:'—'))+'</b></div>'}
+function homeButton(){return '<button class="alt small" onclick="goHome()">⌂ На главную</button>'}
+function writingBoard(){const b=boardData(game.round),assigned=assignments(game.round),used=new Set(Object.keys(assigned).flatMap(k=>assigned[k]||[])),qcells=assigned[game.question]||[],locked=myReady();return '<div class="personal-grid">'+b.map((v,i)=>{const taken=used.has(i)&&!qcells.includes(i);return '<label class="grid-entry '+(taken?'used':'')+'"><small>СЛОВО '+(i+1)+(taken?' · сохранено':'')+'</small><input maxlength="40" value="'+esc(v)+'" placeholder="Впиши слово" '+(taken||locked?'disabled':'')+' oninput="editCell('+i+',this.value)"></label>'}).join('')+'</div><div class="line-bonus-labels"><span>Бонусы за строки</span><span>Бонусы за столбцы</span></div><div class="bonus-layout"><div class="bonus-board">'+[0,1,2].map(r=>'<div class="bonus-row"><span>□</span><span>□</span><span>□</span><b>+'+(3-r)+'</b></div>').join('')+'<div class="bonus-cols"><b>+1</b><b>+2</b><b>+3</b></div></div><p class="muted">Полная строка: +3, +2, +1. Полная колонка: +1, +2, +3.</p></div>'}
+function readyListHtml(){return '<div class="ready-list">'+getRoster().map(p=>{const st=stateFor(p);return '<div class="ready-player">'+esc(p.emoji+' '+p.name)+' <b>'+(st&&st.readyKey===currentKey()?'✓ Готов':'Ожидаем')+'</b></div>'}).join('')+'</div>'}
+function homeHtml(){return makeHome()}
+function chooseHtml(){const me=isMyTurn();return statusbar()+turnBanner()+'<div class="hero"><span class="tag">ВЫБЕРИ ОДНУ ИЗ ДВУХ ТЕМ</span><h1>'+(me?'Твой ход — выбери тему':'Ждём выбора темы')+'</h1><div class="choices">'+game.options.map((o,i)=>'<button class="topic" '+(me?'onclick="chooseTopic('+i+')"':'disabled')+'><small>ТЕМА '+(i+1)+' ✳</small>'+esc(o)+'</button>').join('')+'</div><p class="muted">'+(me?'Другие игроки увидят тему сразу.':'Сейчас выбирает '+esc((getRoster()[game.currentPlayer]||{}).name||'игрок')+'.')+'</p></div>'}
+function writeHtml(){const remaining=currentNewCells().length;return statusbar()+turnBanner()+'<div class="hero compact-hero"><span class="tag">ВОПРОС '+(game.question+1)+'</span><h1>'+esc(game.topic)+'</h1><p>Заполни три свободные клетки в любых местах таблицы и нажми «Готов». После готовности всех текущий игрок нажмёт «Дальше».</p></div><div class="panel"><h2>Твоя таблица слов</h2>'+writingBoard()+'<div class="row">'+(myReady()?'<button class="alt" disabled>✓ Готов(а)</button>':'<button onclick="markReady()">Готов(а) →</button>')+(isMyTurn()&&allReady()?'<button onclick="advanceQuestion()">Дальше →</button>':'')+'</div>'+readyListHtml()+(allReady()?'<p class="muted">'+(isMyTurn()?'Все готовы — нажми «Дальше».':'Все готовы — ждём, пока '+esc((getRoster()[game.currentPlayer]||{}).name)+' нажмёт «Дальше».')+'</p>':'')+'<div class="row"><button class="alt" onclick="startScoring()">Все карточки заполнены — начать подсчёт</button></div><p class="muted">Незаполненные и неозвученные карточки дадут 0 очков.</p></div>'}
+function roundReadyHtml(){return statusbar()+turnBanner()+'<div class="hero"><span class="tag">ВСЕ ВОПРОСЫ РАУНДА ЗАВЕРШЕНЫ</span><h1>Готовы к подсчёту?</h1><p>Игроки по очереди озвучивают слова. Совпадения и бонусы за линии посчитаются автоматически.</p><button onclick="startScoring()">Все карточки заполнены — начать подсчёт</button></div>'}
+function scoringHtml(){const p=getRoster()[game.currentPlayer],me=isMyTurn(),st=stateFor(p),b=st&&st.boards&&st.boards[game.round]||Array(9).fill(''),sp=new Set(game.spokenWords||[]);const cells=b.map((w,i)=>{const done=w&&sp.has(normalized(w));return '<button class="word-pick '+(pendingCell===i?'selected':'')+'" '+(me&&w&&!done?'onclick="chooseScoreCell('+i+')"':'disabled')+'>'+esc(w||'—')+(done?' · озвучено':'')+'</button>'}).join('');const log=(game.spokenLog||[]).slice(-5).map(x=>'<div>'+esc(x.emoji+' '+x.name+': «'+x.word+'»')+'</div>').join('')||'Пока никто не озвучивал слова.';const totals=getRoster().map(x=>{const z=scorePlayer(x);return '<div class="score-row"><span>'+esc(x.emoji+' '+x.name)+'</span><b>'+z.total+' очков <small>(строки/колонки +'+z.bonus+')</small></b></div>'}).join('');return statusbar()+turnBanner()+'<div class="panel"><h2>'+(me?'Выбери слово и нажми «Дальше»':'Ждём, пока '+esc((p||{}).name||'игрок')+' озвучит слово')+'</h2><p>У каждого своя таблица. Совпадения находятся автоматически по введённым словам.</p>'+(me?'<div class="word-pick-grid">'+cells+'</div><button '+(pendingCell===null?'disabled':'')+' onclick="sayAndNext()">Дальше →</button>':'<p class="muted">Когда текущий игрок нажмёт «Дальше», ход перейдёт дальше.</p>')+'<h3>Уже озвучены</h3><div class="spoken-log">'+log+'</div><div class="score-live">'+totals+'</div><div class="row"><button class="alt" onclick="finishRoundNow()">Все карточки заполнены — завершить подсчёт</button></div></div>'}
+function summaryHtml(){const rows=getRoster().map(p=>{const scores=(game.roundScores&&game.roundScores[game.round])||{};return '<div class="score-row" style="background:'+colors[getRoster().indexOf(p)%colors.length]+'"><b>'+esc(p.emoji+' '+p.name)+'</b><span>+'+(scores[p.id]||0)+' очков за раунд</span></div>'}).join('');return '<div class="hero"><span class="tag">РАУНД ЗАВЕРШЁН</span><h1>Подсчёт готов 🎉</h1><div class="panel">'+rows+'</div><div class="row"><button '+(isMyTurn()?'':'disabled')+' onclick="beginNextRound()">'+(game.round>=session.maxRounds?'Показать итоги 🏆':'Следующий раунд →')+'</button></div><p class="muted">'+(isMyTurn()?'Твой ход — нажми, чтобы продолжить.':'Сейчас ходит '+esc((getRoster()[game.currentPlayer]||{}).name||'игрок')+'.')+'</p></div>'}
+function finalHtml(){const roster=getRoster(),rows=roster.map(p=>({p:p,n:totalFor(p)})).sort((a,b)=>b.n-a.n);return '<div class="hero"><div class="medal">🏆</div><span class="tag">'+(game.finalReason||'ИТОГ ИГРЫ')+'</span><h1>'+esc(rows.filter(x=>x.n===rows[0].n).map(x=>x.p.name).join(' и '))+'</h1><div class="panel">'+rows.map((x,i)=>'<div class="score-row"><strong>'+(i+1)+'. '+esc(x.p.emoji+' '+x.p.name)+'</strong><b>'+x.n+'</b></div>').join('')+'</div><button onclick="goHome()">На главную</button></div>'}
+function render(){document.getElementById('homeTop').classList.toggle('hidden',!game&&!roomCode);document.getElementById('roomTop').textContent=roomCode?'Комната · '+roomCode:'';if(!roomCode||!session){app.innerHTML=makeHome();wireEmoji();return}if(!session.started||!game){app.innerHTML=lobbyHtml();return}let s='';if(game.phase==='choose')s=chooseHtml();else if(game.phase==='write')s=writeHtml();else if(game.phase==='round-ready')s=roundReadyHtml();else if(game.phase==='scoring')s=scoringHtml();else if(game.phase==='round-summary')s=summaryHtml();else s=finalHtml();app.innerHTML=s}
+function wireEmoji(){document.querySelectorAll('#emojiChoices .emoji-choice,#joinEmojiChoices .emoji-choice').forEach(b=>b.onclick=()=>{const wrap=b.parentElement;wrap.querySelectorAll('.emoji-choice').forEach(x=>x.classList.toggle('selected',x===b));const id=wrap.id==='emojiChoices'?'selectedEmoji':'joinSelectedEmoji';const inp=document.getElementById(id);if(inp)inp.value=b.dataset.emoji})}
+function createRoom(){const n=(document.getElementById('playerName').value||'').trim();if(!n){alert('Введи имя.');return}const face=document.getElementById('selectedEmoji').value;const settings={players:+document.getElementById('playerCount').value,rounds:+document.getElementById('rounds').value,category:document.getElementById('category').value};localStorage.setItem('dito-last-name',n);localStorage.setItem('dito-last-emoji',face);roomConnect(roomId(),n,face,true,settings)}
+function joinRoom(){const field=document.getElementById('joinCode').value.trim();const m=field.match(/(?:room=)?([A-Za-z0-9]{6,8})/);const n=(document.getElementById('joinName').value||'').trim();if(!m){alert('Введи код комнаты или ссылку.');return}if(!n){alert('Введи имя.');return}const face=document.getElementById('joinSelectedEmoji').value;localStorage.setItem('dito-last-name',n);localStorage.setItem('dito-last-emoji',face);roomConnect(m[1],n,face,false)}
+function editCell(i,v){if(!myData||!game||game.phase!=='write'||myReady())return;boardData(game.round)[i]=v;saveData();sendMyState()}
+function markReady(){if(!myData||!game||game.phase!=='write'||myReady())return;const fresh=currentNewCells();if(fresh.length!==3){alert('Заполни ровно три новые клетки на этот вопрос. Можно выбрать любые клетки.');return}assignments(game.round)[game.question]=fresh.map(x=>x.i);myData.readyKey=currentKey();sendMyState();render()}
+function chooseTopic(i){if(!isMyTurn()||game.phase!=='choose')return;game.topic=game.options[i];game.phase='write';sendGame()}
+function advanceQuestion(){if(!isMyTurn()||!allReady())return;if(game.question<2){game.question++;game.currentPlayer=((game.round-1)*3+game.question)%getRoster().length;game.phase='choose';game.topic='';game.options=optionsFor(game.round,game.question)}else game.phase='round-ready';pendingCell=null;sendGame()}
+function startScoring(){if(!game||!['write','round-ready'].includes(game.phase))return;if(game.phase==='write'&&!confirm('Начать подсчёт сейчас? Незаполненные или неозвученные карточки получат 0 очков.'))return;game.phase='scoring';game.currentPlayer=((game.round-1)*3)%getRoster().length;game.spokenWords=[];game.spokenLog=[];sendGame()}
+function chooseScoreCell(i){if(!isMyTurn()||game.phase!=='scoring')return;pendingCell=i;render()}
+function normalized(w){return String(w||'').trim().toLocaleLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ')}
+function allRoundWords(){return getRoster().flatMap(p=>{const s=stateFor(p),b=s&&s.boards&&s.boards[game.round]||[];return b.map((word,i)=>({player:p,word:String(word||'').trim(),index:i})).filter(x=>x.word)})}
+function unresolvedFor(p){const spoken=new Set(game.spokenWords||[]);return allRoundWords().filter(x=>x.player.id===p.id&&!spoken.has(normalized(x.word)))}
+function baseCellPoints(word){const k=normalized(word);if(!k||!game.spokenWords.includes(k))return 0;const players=new Set(allRoundWords().filter(x=>normalized(x.word)===k).map(x=>x.player.id));return players.size===2?3:players.size>=3?1:0}
+function scorePlayer(p){const st=stateFor(p),b=st&&st.boards&&st.boards[game.round]||Array(9).fill(''),points=b.map(baseCellPoints);let base=points.reduce((a,x)=>a+x,0),bonus=0;const lines=[[0,1,2,3],[3,4,5,2],[6,7,8,1],[0,3,6,1],[1,4,7,2],[2,5,8,3]];lines.forEach(([a,c,d,v])=>{if(points[a]>0&&points[c]>0&&points[d]>0)bonus+=v});return {base:base,bonus:bonus,total:base+bonus}}
+function roundScores(){const out={};getRoster().forEach(p=>out[p.id]=scorePlayer(p).total);return out}
+function finishRoundScore(){game.roundScores=game.roundScores||{};game.roundScores[game.round]=roundScores();game.phase='round-summary';sendGame()}
+function sayAndNext(){if(!isMyTurn()||game.phase!=='scoring'||pendingCell===null)return;const p=getRoster()[game.currentPlayer],s=stateFor(p),w=s&&s.boards&&s.boards[game.round]&&s.boards[game.round][pendingCell];if(!w)return;const k=normalized(w);if(!game.spokenWords.includes(k))game.spokenWords.push(k);game.spokenLog.push({name:p.name,emoji:p.emoji,word:w});let next=(game.currentPlayer+1)%getRoster().length,tries=0;while(tries<getRoster().length&&unresolvedFor(getRoster()[next]).length===0){next=(next+1)%getRoster().length;tries++}game.currentPlayer=next;pendingCell=null;if(allRoundWords().every(x=>game.spokenWords.includes(normalized(x.word))))finishRoundScore();else sendGame()}
+function finishRoundNow(){if(!game||game.phase!=='scoring')return;finishRoundScore()}
+function beginNextRound(){if(!isMyTurn()||game.phase!=='round-summary')return;if(game.round>=session.maxRounds){game.phase='final'}else{game.round++;game.question=0;game.currentPlayer=((game.round-1)*3)%getRoster().length;game.options=optionsFor(game.round,0);game.topic='';game.phase='choose';game.spokenWords=[];game.spokenLog=[]}sendGame()}
+function earlyEnd(){if(!game||game.phase==='final'||game.phase==='round-summary')return;if(!confirm('Завершить игру сейчас? Неозвученные карточки получат 0.'))return;if(game.phase==='scoring'){game.roundScores=game.roundScores||{};game.roundScores[game.round]=roundScores()}game.phase='final';game.finalReason='Игра завершена досрочно';sendGame()}
+function totalFor(p){return Object.values(game.roundScores||{}).reduce((a,r)=>a+(+r[p.id]||0),0)}
+function copyRoom(){const u=new URL(location.href);u.searchParams.set('room',roomCode);navigator.clipboard.writeText(u.toString()).then(()=>roomStatus('Ссылка скопирована.')).catch(()=>roomStatus('Код комнаты: '+roomCode))}
+document.getElementById('homeTop').onclick=goHome;document.getElementById('roomTop').onclick=copyRoom;document.getElementById('rulesTop').onclick=()=>document.getElementById('rules').showModal();document.getElementById('fullscreenTop').onclick=full;
+document.getElementById('rules').innerHTML='<h2>Правила DITO!</h2><p>На каждом вопросе текущий игрок выбирает одну из двух тем. Все вписывают три ответа в любые свободные клетки личной таблицы и отмечают готовность. После готовности всех тот же игрок нажимает «Дальше», затем ход переходит следующему игроку.</p><p>После трёх вопросов начинается подсчёт: игроки по очереди озвучивают слова из своих таблиц. Совпадения считаются автоматически: ровно у двоих — по 3 очка, у троих и более — по 1. Неозвученные карточки дают 0. За заполненные совпадающими словами строки добавляется +3, +2, +1; за столбцы +1, +2, +3.</p><button class="alt" onclick="document.getElementById('rules').close()">Закрыть</button>';
+function init(){render();const code=new URLSearchParams(location.search).get('room');if(code){document.getElementById('joinCode').value=code;document.getElementById('joinName').value=localStorage.getItem('dito-last-name')||'';document.getElementById('joinSelectedEmoji').value=localStorage.getItem('dito-last-emoji')||'🌸';wireEmoji();document.getElementById('joinEmojiChoices').querySelectorAll('.emoji-choice').forEach(b=>b.classList.toggle('selected',b.dataset.emoji===document.getElementById('joinSelectedEmoji').value))}}
+window.addEventListener('beforeunload',()=>{if(roomChannel&&roomClient)roomClient.removeChannel(roomChannel)});init();</script></body></html>
