@@ -18,6 +18,6 @@ Supabase project: `xnpjwtslnasgpdmzsnmu`
 
 ## GitHub Pages
 
-The workflow in `.github/workflows/deploy-pages.yml` deploys the root `index.html` on pushes to `main`. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions** if it is not already selected. The expected URL is:
+GitHub Pages publishes the root `index.html` from the `main` branch (`/(root)`). The expected URL is:
 
-`https://onesseiko.github.io/dito-party/`
+`https://oneseiko.github.io/dito-party/`
