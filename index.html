@@ -141,7 +141,7 @@ function roomConnect(code,name,creating,settings){
  if(roomCode.length<6){roomStatus('Код комнаты должен содержать не менее 6 символов.');return}
  if(!roomName){roomStatus('Сначала укажи своё имя.');return}
  try{roomClientInit()}catch(e){roomStatus(e.message);return}
- playerId=localStorage.getItem('dito-player-'+roomCode)||makeId();localStorage.setItem('dito-player-'+roomCode,playerId);
+ playerId=sessionStorage.getItem('dito-player-'+roomCode)||makeId();sessionStorage.setItem('dito-player-'+roomCode,playerId);
  myData=loadMyData()||freshData();myData.name=roomName;myData.playerId=playerId;playerStates={};
  if(creating){session={code:roomCode,expectedPlayers:+settings.players,maxRounds:+settings.rounds,category:settings.category,roster:null,started:false,finished:false};maxPlayers=session.expectedPlayers;maxRounds=session.maxRounds;category=session.category}
  if(roomChannel)roomClient.removeChannel(roomChannel);
