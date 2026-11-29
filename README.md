@@ -1,23 +1,35 @@
 # DITO!
 
-A Russian-language party association game for 3–7 players.
+Русскоязычная игра на ассоциации для 3–7 игроков.
 
-## Play online
+## Как начать
 
-Open the deployed page, choose player names and settings, then choose **Комната → Создать комнату**. Share the generated link or 8-character code. Guests open the link, enter the name assigned by the host, and mark themselves ready during the writing phase.
+1. Открой [опубликованную игру](https://oneseiko.github.io/dito-party/).
+2. Первый игрок вводит своё имя, количество игроков, раундов и тему, затем создаёт комнату.
+3. Отправь друзьям код или ссылку. Каждый подключается со своего устройства под своим именем.
+4. Игра автоматически начинается, когда подключатся все выбранные игроки.
 
-The host controls the game. Keep the host's browser open for the whole session; room state is synchronized live and is not stored after everyone disconnects.
+В игре нет ведущего. Создатель комнаты задаёт только общие настройки; дальше каждый управляет своей таблицей.
 
-## Supabase
+## Личные таблицы и подсчёт
 
-This app uses Supabase Realtime public Broadcast channels. It does not store game data in database tables, so no SQL migration is required. The project's Realtime settings must allow public channels. The room code is a random 8-character code; anyone with the link/code can view and send room events.
+На каждую из трёх тем раунда каждый игрок вписывает три разных слова. После того как все отправят ответы, на каждом устройстве открываются таблицы для проверки. Игрок отмечает для каждого своего слова:
 
-The publishable key in `index.html` is intended for browser use. Never add a Supabase secret/service-role key to this repository.
+- **★ +3** — слово есть ровно у двух игроков;
+- **✓ +1** — слово есть у трёх или более игроков;
+- **× 0** — совпадения нет.
 
-Supabase project: `xnpjwtslnasgpdmzsnmu`
+Синонимы можно считать совпадением по договорённости компании. Очки за слова и полные строки/столбцы поля рассчитываются автоматически. Когда все игроки отметят таблицы, игра сама перейдёт к следующему раунду.
+
+## Комнаты и Supabase
+
+Комнаты используют Supabase Realtime Broadcast и Presence. Таблицы слов хранятся на устройстве каждого игрока; завершённые ответы и счёт передаются участникам комнаты для проверки и общей таблицы результатов. Данные комнаты не сохраняются в базе, поэтому после отключения всех игроков комната исчезает. SQL-миграция не нужна.
+
+Публичный publishable key находится в `index.html` и предназначен для браузерного приложения. Не добавляй в репозиторий секретный/service-role ключ.
+
+Проект Supabase: `xnpjwtslnasgpdmzsnmu`.
 
 ## GitHub Pages
 
-GitHub Pages publishes the root `index.html` from the `main` branch (`/(root)`). The expected URL is:
-
-`https://oneseiko.github.io/dito-party/`
+Сайт публикуется из ветки `main`, папка `/(root)`:  
+https://oneseiko.github.io/dito-party/
