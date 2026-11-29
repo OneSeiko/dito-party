@@ -39,7 +39,7 @@ function roomClientInit(){if(roomClient)return roomClient;if(!window.supabase||!
 function roomStatus(t){statusText=t;const e=document.getElementById('roomStatus');if(e)e.textContent=t}
 function localPublic(){return {playerId:playerId,name:roomName,emoji:emoji,boards:myData.boards,assignments:myData.assignments,readyKey:myData.readyKey,updatedAt:Date.now()}}
 function sendMyState(){if(!roomChannel||!myData)return;saveData();roomChannel.send({type:'broadcast',event:'player-state',payload:localPublic()})}
-function acceptPlayerState(p){if(!p||!p.playerId)return;const old=playerStates[p.playerId];if(!old||(+p.updatedAt||0)>=(+old.updatedAt||0))playerStates[p.playerId]=p;render()}
+function acceptPlayerState(p){if(!p||!p.playerId)return;const old=playerStates[p.playerId];if(!old||(+p.updatedAt||0)>=(+old.updatedAt||0)){playerStates[p.playerId]=p;if(!old||old.readyKey!==p.readyKey)render()}}
 function sendSession(){if(roomChannel&&session)roomChannel.send({type:'broadcast',event:'session',payload:session})}
 function sendGame(){if(roomChannel&&game){game.updatedAt=Date.now();roomChannel.send({type:'broadcast',event:'game',payload:game});render()}}
 function acceptSession(p){if(!p||p.code!==roomCode)return;session=p;localSettings={players:p.expectedPlayers||4,rounds:p.maxRounds||3,category:p.category||'all'};if(Array.isArray(p.roster)&&p.roster.length)session.roster=p.roster;if(p.started&&!game&&p.game)game=p.game;render();maybeStart()}
